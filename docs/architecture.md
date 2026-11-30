@@ -11,7 +11,7 @@
 | Framework    | Next.js 15 (App Router, Turbopack)            |
 | Language     | TypeScript 5 (strict)                         |
 | Styling      | Tailwind CSS 4 (custom theme)                 |
-| Font         | Pretendard (본문) + Geist Mono (코드)         |
+| Font         | Pretendard (본문, `pretendard` 패키지로 자체 제공) + Geist Mono (코드) |
 | DB           | Supabase (PostgreSQL)                         |
 | Auth         | next-auth v4 (Google OAuth)                   |
 | Editor       | Tiptap + Mermaid                              |

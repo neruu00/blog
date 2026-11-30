@@ -34,7 +34,7 @@ export default function BlogError({
         {error.digest && (
           <>
             <br />
-            <span className="text-xs text-gray-400">오류 코드: {error.digest}</span>
+            <span className="text-xs text-gray-500">오류 코드: {error.digest}</span>
           </>
         )}
       </p>

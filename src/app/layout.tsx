@@ -16,6 +16,8 @@ import AuthProvider from '@/providers/AuthProvider';
 
 import type { Metadata } from 'next';
 
+// Pretendard는 외부 CDN 대신 패키지에서 불러와 같은 도메인으로 제공한다. CDN CSS를 @import하면 렌더링을 막는 요청이 한 단계 더 생긴다
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import 'highlight.js/styles/atom-one-dark.css';
 import './globals.css';
 
@@ -53,9 +55,9 @@ export default function RootLayout({
 
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-ZL70EZYFER"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

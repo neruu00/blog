@@ -5,6 +5,8 @@
 
 import Link from 'next/link';
 
+import LinkPendingSpinner from '@/components/ui/LinkPendingSpinner';
+
 interface FilterChipProps {
   href: string;
   active: boolean;
@@ -16,11 +18,12 @@ export default function FilterChip({ href, active, children }: FilterChipProps) 
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
-        active ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+      className={`relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+        active ? 'bg-orange-100 text-orange-800' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
       }`}
     >
       {children}
+      <LinkPendingSpinner overlay />
     </Link>
   );
 }

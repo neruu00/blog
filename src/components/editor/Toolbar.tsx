@@ -252,7 +252,7 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
   if (isInsideTable) {
     return (
       <div className="w-52">
-        <div className="px-4 py-1.5 text-xs font-semibold text-gray-400">행/열 관리</div>
+        <div className="px-4 py-1.5 text-xs font-semibold text-gray-500">행/열 관리</div>
         <DropdownMenu.Item
           closeOnClick={false}
           onClick={() => editor.chain().focus().addRowAfter().run()}
@@ -290,10 +290,10 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
 
   return (
     <div className="w-52">
-      <div className="px-4 py-1.5 text-xs font-semibold text-gray-400">테이블 삽입</div>
+      <div className="px-4 py-1.5 text-xs font-semibold text-gray-500">테이블 삽입</div>
       <div className="flex items-center gap-2 px-4 pb-2">
         <div className="flex flex-1 flex-col gap-1">
-          <label className="text-xs text-gray-400" htmlFor="table-rows">
+          <label className="text-xs text-gray-500" htmlFor="table-rows">
             행
           </label>
           <input
@@ -307,7 +307,7 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
           />
         </div>
         <div className="flex flex-1 flex-col gap-1">
-          <label className="text-xs text-gray-400" htmlFor="table-cols">
+          <label className="text-xs text-gray-500" htmlFor="table-cols">
             열
           </label>
           <input

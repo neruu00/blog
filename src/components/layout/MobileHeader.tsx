@@ -44,7 +44,7 @@ export default function MobileHeader() {
     <>
       <header className="h-header px-gutter fixed top-0 left-0 z-50 flex w-full items-center justify-between border-b border-gray-100 bg-white/80 backdrop-blur-md lg:hidden">
         <Link href="/" className="text-lg font-bold text-gray-900">
-          neruu00<span className="text-orange-500">.log</span>
+          neruu00<span className="text-orange-700">.log</span>
         </Link>
         <Button
           variant="ghost"

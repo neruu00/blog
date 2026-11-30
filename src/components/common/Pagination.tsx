@@ -6,6 +6,8 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
+import LinkPendingSpinner from '@/components/ui/LinkPendingSpinner';
+
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -31,18 +33,20 @@ export default function Pagination({ currentPage, totalPages, basePath, params }
   const pages = Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
 
   const cell =
-    'flex h-9 w-9 items-center justify-center rounded-md border text-sm font-medium transition-colors';
+    'relative flex h-9 w-9 items-center justify-center rounded-md border text-sm font-medium transition-colors';
   const idle = 'border-gray-200 text-gray-500 hover:bg-gray-50';
   const blocked = 'pointer-events-none border-gray-100 text-gray-400';
 
   return (
-    <nav className="mt-12 flex items-center justify-center gap-2">
+    <nav aria-label="페이지 이동" className="mt-12 flex items-center justify-center gap-2">
       <Link
         href={getPageLink(currentPage - 1)}
         className={`${cell} ${currentPage > 1 ? idle : blocked}`}
         aria-disabled={currentPage <= 1}
+        aria-label="이전 페이지"
       >
-        <ChevronLeft className="h-4 w-4" />
+        <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+        <LinkPendingSpinner overlay className="bg-surface" />
       </Link>
 
       {pages.map((page) => {
@@ -51,9 +55,11 @@ export default function Pagination({ currentPage, totalPages, basePath, params }
           <Link
             key={page}
             href={getPageLink(page)}
-            className={`${cell} ${isCurrent ? 'border-orange-500 bg-orange-500 text-white' : idle}`}
+            aria-current={isCurrent ? 'page' : undefined}
+            className={`${cell} ${isCurrent ? 'border-orange-100 bg-orange-100 text-orange-800' : idle}`}
           >
             {page}
+            <LinkPendingSpinner overlay className="bg-surface" />
           </Link>
         );
       })}
@@ -62,8 +68,10 @@ export default function Pagination({ currentPage, totalPages, basePath, params }
         href={getPageLink(currentPage + 1)}
         className={`${cell} ${currentPage < totalPages ? idle : blocked}`}
         aria-disabled={currentPage >= totalPages}
+        aria-label="다음 페이지"
       >
-        <ChevronRight className="h-4 w-4" />
+        <ChevronRight aria-hidden="true" className="h-4 w-4" />
+        <LinkPendingSpinner overlay className="bg-surface" />
       </Link>
     </nav>
   );

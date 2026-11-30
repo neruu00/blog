@@ -74,7 +74,7 @@ export default function SeriesButton({ options, postId }: SeriesButtonProps) {
       onClick={openDialog}
       className={cn(
         'h-auto flex-shrink-0 px-1 text-4xl font-bold hover:bg-orange-50',
-        isMissing ? 'text-gray-400 hover:text-gray-500' : 'text-orange-500 hover:text-orange-600',
+        isMissing ? 'text-gray-400 hover:text-gray-500' : 'text-orange-700 hover:text-orange-800',
       )}
     >
       [{isMissing ? '삭제된 시리즈' : selectedTitle}]

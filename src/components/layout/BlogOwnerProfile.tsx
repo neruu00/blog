@@ -7,7 +7,7 @@ export default function BlogOwnerProfile() {
   return (
     <div className="flex flex-col items-center">
       <h2 className="text-lg font-bold text-gray-900">neruu00</h2>
-      <p className="mt-1 text-xs text-gray-400">Developer</p>
+      <p className="mt-1 text-xs text-gray-500">Developer</p>
 
       <div className="mt-5 flex items-center gap-3">
         <Tooltip text="GitHub" position="top">

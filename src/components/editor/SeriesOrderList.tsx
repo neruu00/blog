@@ -94,7 +94,7 @@ export default function SeriesOrderList({
             row.isCurrent && drag && 'opacity-50',
           )}
         >
-          <span className="w-5 flex-shrink-0 text-right text-gray-400">{rowIndex + 1}.</span>
+          <span className="w-5 flex-shrink-0 text-right text-gray-500">{rowIndex + 1}.</span>
           <span className="min-w-0 flex-1 truncate">{row.title}</span>
           {row.isCurrent && posts.length > 0 && (
             <button

@@ -60,7 +60,7 @@ export default async function HomePage() {
           </div>
         ) : (
           <EmptyState message="뉴스가 아직 수집되지 않았습니다.">
-            <p className="text-sm text-gray-400">새 뉴스가 수집되면 자동으로 표시됩니다.</p>
+            <p className="text-sm text-gray-500">새 뉴스가 수집되면 자동으로 표시됩니다.</p>
           </EmptyState>
         )}
       </section>

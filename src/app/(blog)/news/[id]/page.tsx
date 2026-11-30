@@ -83,7 +83,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
 
         <h1 className="page-title mb-4">{news.title}</h1>
 
-        <time dateTime={news.publishedAt.toISOString()} className="text-sm text-gray-400">
+        <time dateTime={news.publishedAt.toISOString()} className="text-sm text-gray-500">
           {formatDateKo(news.publishedAt)}
         </time>
       </header>

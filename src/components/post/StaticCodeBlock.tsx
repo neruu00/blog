@@ -22,7 +22,7 @@ export default function StaticCodeBlock({ language, code }: StaticCodeBlockProps
   return (
     <CodeBlockFrame
       headerRight={
-        <span className="font-mono text-xs text-neutral-500">
+        <span className="font-mono text-xs text-neutral-400">
           {known ?? result.language ?? 'code'}
         </span>
       }

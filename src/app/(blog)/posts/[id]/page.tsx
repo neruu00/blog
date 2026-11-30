@@ -10,14 +10,12 @@ import { cache } from 'react';
 import AdjacentNav from '@/components/common/AdjacentNav';
 import BackLink from '@/components/common/BackLink';
 import TableOfContents from '@/components/common/TableOfContents';
-import DeletePostButton from '@/components/post/DeletePostButton';
+import PostAdminActions from '@/components/post/PostAdminActions';
 import PostContent from '@/components/post/PostContent';
 import PostExportButtons from '@/components/post/PostExportButtons';
 import PostSeriesList from '@/components/post/PostSeriesList';
 import ViewCounter from '@/components/post/ViewCounter';
-import Button from '@/components/ui/Button';
 import TagBadge from '@/components/ui/TagBadge';
-import { isAdmin as checkIsAdmin } from '@/lib/auth';
 import { getPostSeries } from '@/lib/series';
 import { supabase } from '@/lib/supabase';
 import { formatDateKo } from '@/lib/utils/date';
@@ -26,6 +24,19 @@ import type { PostSeries, SeriesPost } from '@/types/series.type';
 
 import type { JSONContent } from '@tiptap/react';
 import type { Metadata, ResolvingMetadata } from 'next';
+
+/**
+ * 5분 ISR. supabase-js의 fetch에는 캐시 옵션이 없어 force-static으로 캐싱을 강제해야 revalidate가 동작한다.
+ * 그래서 이 페이지에서는 세션 쿠키를 읽지 않는다. 관리자 버튼은 `PostAdminActions`가 클라이언트에서 판단한다.
+ * 조회수와 이전/다음 글은 최대 5분 늦게 반영된다. 글을 저장·삭제하면 서버 액션이 이 경로를 바로 갱신한다
+ */
+export const dynamic = 'force-static';
+export const revalidate = 300;
+
+/** 빌드 때는 미리 만들지 않고, 처음 요청될 때 만들어 캐싱한다 */
+export function generateStaticParams() {
+  return [];
+}
 
 const getPost = cache(async (id: string) => {
   return supabase.from('posts').select('*').eq('id', id).single();
@@ -96,7 +107,6 @@ async function getChronologicalNeighbors(createdAt: string): Promise<Neighbors> 
 
 export default async function PostDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const isAdmin = await checkIsAdmin();
   const { data: post, error } = await getPost(id);
 
   if (error || !post) notFound();
@@ -143,14 +153,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
 
           <div className="mt-16 flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 pt-6">
             <PostExportButtons title={post.title} content={post.content as JSONContent} />
-            {isAdmin && (
-              <>
-                <Button href={`/edit/${post.id}`} variant="outline">
-                  수정
-                </Button>
-                <DeletePostButton postId={post.id} />
-              </>
-            )}
+            <PostAdminActions postId={post.id} />
           </div>
 
           <AdjacentNav

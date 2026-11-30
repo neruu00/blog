@@ -41,7 +41,7 @@ export default function CodeBlockComponent({ node, updateAttributes, editor }: N
             ))}
           </select>
         ) : (
-          <span className="font-mono text-xs text-neutral-500">
+          <span className="font-mono text-xs text-neutral-400">
             {node.attrs.language || 'code'}
           </span>
         )

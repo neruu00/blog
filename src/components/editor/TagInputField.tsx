@@ -102,7 +102,7 @@ export default function TagInputField({ tags, onChange }: TagInputProps) {
             >
               <span className="font-semibold">{tagObj.name}</span>
               {tagObj.keywords.length > 0 && (
-                <span className="ml-2 text-xs text-gray-400">({tagObj.keywords[0]})</span>
+                <span className="ml-2 text-xs text-gray-500">({tagObj.keywords[0]})</span>
               )}
             </li>
           ))}
