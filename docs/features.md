@@ -36,11 +36,12 @@ Google OAuth(next-auth v4) + Supabase Adapter를 사용한다. 세션은 JWT 전
 - 본문은 Tiptap JSONContent로 DB에 저장
 - 목록: 카테고리별 필터링 + 페이지네이션. 글이 없으면 Admin에게만 '새 글 작성' 링크 노출
 - 카드 메타: **날짜 · 조회수**만 표시한다. 읽는 시간은 표시하지 않는다
-- 시리즈 글은 카드 제목 앞에 `[시리즈 이름]`을 붙인다. 색은 제목과 같다. 제목은 DB에 접두어 없이 저장하고, 목록 쿼리가 `series(title)`을 함께 조회한다
 - 카드 제목 헤딩 레벨은 `titleAs` prop으로 지정한다 — posts 목록(h1 아래)은 h2, 홈 섹션(h2 아래)은 기본값 h3
 
 ### 상세 페이지 — 본문 렌더링
 
+- **상세 페이지는 5분 ISR로 캐싱한다** (`force-static` + `revalidate = 300`, `generateStaticParams`는 빈 배열이라 처음 요청될 때 만든다). 그래서 이 페이지는 세션 쿠키를 읽지 않고, 수정·삭제 버튼은 `PostAdminActions`가 클라이언트 세션(`session.user.isAdmin`)으로 보여 준다. 실제 권한 검사는 서버 액션과 미들웨어가 한다
+- 조회수와 시리즈가 없는 글의 이전/다음 글은 최대 5분 늦게 반영된다. 글을 저장·삭제하면 서버 액션이 해당 경로를 바로 갱신한다
 - **서버에서 정적으로 렌더링한다** (`PostContent`, `@tiptap/static-renderer`). 본문 HTML이 SSR 응답에 그대로 포함되어 검색엔진·링크 미리보기·`#heading` 딥링크가 동작한다
 - 읽기 페이지에는 Tiptap 편집 런타임이 포함되지 않는다
 - 코드블록은 서버에서 highlight.js로 강조한 뒤 보낸다(`StaticCodeBlock`). 에디터는 lowlight로 같은 결과를 실시간으로 보여 준다
@@ -117,6 +118,7 @@ Google OAuth(next-auth v4) + Supabase Adapter를 사용한다. 세션은 JWT 전
 - 목록: 소스 필터(FilterChip) + 페이지네이션(20개/페이지, 공용 `Pagination` 사용)
 - 카드 날짜는 상대 시간(`formatRelativeTime`, "3시간 전")으로 표시 — 뉴스는 신선도가 중요하다
 - 상세 본문은 게시글과 동일한 `.prose` 스타일을 사용 — `globals.css`가 단일 출처
+- 원문 북마크 카드의 이미지는 `/api/news/[id]/image`가 원문의 Open Graph 이미지로 리디렉션한다. 이미지가 없으면 404가 아니라 204를 반환한다 — 404면 브라우저 콘솔에 에러가 남는다. 카드는 `onError`에서 대체 그림을 그린다
 
 ### 수집 소스
 
@@ -175,7 +177,6 @@ Google OAuth(next-auth v4) + Supabase Adapter를 사용한다. 세션은 JWT 전
 | 파일 | 범위 |
 |---|---|
 | `app/(blog)/error.tsx` | (blog) 그룹 렌더링 예외. `reset()` 재시도 + `error.digest` 노출 |
-| `app/(blog)/loading.tsx` | Server Component가 Supabase 응답을 기다리는 동안 표시할 스켈레톤 |
 | `app/not-found.tsx` | 일치하는 경로가 없거나 `notFound()`를 호출한 경우 |
 
 Server Action 반환 규약(`ActionResult<T>`, 예외를 던지지 않음)은 `AGENTS.md` 서버 액션 섹션이 원본이다. 클라이언트는 실패를 토스트로 표시한다.

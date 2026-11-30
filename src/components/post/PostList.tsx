@@ -22,7 +22,7 @@ export default function PostList({
     return (
       <EmptyState message={emptyMessage}>
         {isAdmin && (
-          <Link href="/write" className="text-sm font-medium text-orange-500 hover:underline">
+          <Link href="/write" className="text-sm font-medium text-orange-700 hover:underline">
             새 글 작성하기 →
           </Link>
         )}

@@ -121,16 +121,17 @@ export async function createPost(formData: FormData) {
 | `AdjacentNav` | `common/` | 상세 페이지 하단의 이전/다음 항목 링크. 모바일은 한 열, `md` 이상은 두 열 |
 | `TableOfContents` | `common/` | 게시글 상세 목차. `variant="sidebar"`는 본문 오른쪽 여백에 고정(2xl 이상), `"collapsible"`은 본문 위 접이식 패널(2xl 미만). 헤딩 id 배열을 받아 현재 위치를 강조한다 |
 | `CollapsiblePanel` | `common/` | 회색 배경의 접이식 패널(`<details>`, JS 없음) — 아이콘·제목·보조 표기. 시리즈 목록과 모바일 목차가 쓴다 |
-| `Pagination` | `common/` | 페이지네이션 |
+| `Pagination` | `common/` | 페이지네이션. 현재 페이지는 `bg-orange-100 text-orange-800` |
 | `ConfirmDialog` | `common/` | 확인/취소 다이얼로그 (Modal 스토어와 조합) |
 | `Button` | `ui/` | **모든 버튼의 단일 출처** — variant: primary/outline/ghost/destructive, size: sm/md/icon. `href`를 주면 `next/link`로 렌더. 토글은 `aria-pressed` |
-| `FilterChip` | `ui/` | 필터 탭 알약 (활성 = 주황 배경, 테두리 없음) |
+| `FilterChip` | `ui/` | 필터 탭 알약 (활성 = `bg-orange-100 text-orange-800`, 비활성 = `bg-gray-50 text-gray-500`, 테두리 없음) |
 | `FilterChipGroup` | `ui/` | `FilterChip`을 감싸는 줄. 모바일은 한 줄 가로 스크롤, `md` 이상은 줄바꿈 |
 | `TagBadge` | `ui/` | 전역 공용 뱃지 — 게시글 태그(`#` 자동), 뉴스 소스 라벨·검색 미리 보기의 시리즈 이름(`hash={false}`)이 공유. 스타일은 하나 |
 | `DropdownMenu` | `ui/` | 드롭다운 (ESC/외부클릭 닫기). `trigger`는 render prop — 받은 props를 실제 버튼에 펼친다 |
 | `Modal` / `ToastContainer` | `ui/` | 전역 모달/토스트 (Zustand 스토어 연동) |
 | `Tooltip` / `Skeleton` | `ui/` | 툴팁 / 로딩 스켈레톤 |
 | `Spinner` | `ui/` | **모든 스피너의 단일 출처** — size: sm/md. 들어올 내용의 모양을 미리 그릴 수 있으면 `Skeleton`, 자리는 잡혔고 기다림만 알리면 될 때 `Spinner` |
+| `LinkPendingSpinner` | `ui/` | `next/link` 안에 넣으면 그 링크로 이동하는 동안 스피너를 보여준다(`useLinkStatus`). `overlay`는 크기가 고정된 칸을 덮는다. `NavLinks`·`FilterChip`·`Pagination`이 쓴다 |
 | `Reveal` | `ui/` | **유일한 애니메이션 프리미티브** — 스크롤 진입 시 페이드 업. 새 효과를 만들기 전에 이걸 먼저 본다. 라이브러리 없이 `useInViewOnce` + CSS |
 
 **승격 규칙**: 같은 구조를 **두 번째로** 작성하게 되는 순간이 공용화 시점이다. 컴포넌트로 추출해 `common/`(조합형) 또는 `ui/`(프리미티브)에 넣고, **이 표에 한 줄 추가한다.** 표에 없는 공용 컴포넌트는 다음 작업자에게 존재하지 않는 것과 같다.
@@ -160,7 +161,7 @@ page.tsx (서버)
 
 | 상황 | 수단 |
 |---|---|
-| 라우트 전환 | `(blog)/loading.tsx` |
+| 라우트 전환 | 누른 링크 안의 `LinkPendingSpinner`. **`(blog)` 그룹에는 `loading.tsx`를 두지 않는다** — 라우트 Suspense 경계가 생기면 정적 페이지까지 HTML에 스켈레톤을 먼저 싣고 본문은 스크립트로 바꿔 끼워, 첫 화면 LCP가 1초 넘게 늦어진다 |
 | 페이지 일부 | `<Suspense>` + 스켈레톤 |
 | 버튼·폼 제출 | `useTransition`의 `isPending`으로 비활성화 + 문구 변경. 아이콘 버튼은 스피너로 (`EditorActions` 참고) |
 | 브라우저 전용 라이브러리 (mermaid 등) | 클라이언트 컴포넌트 + `Skeleton`. **정적 import하지 말고 그릴 때 `import()`로 받는다** — 안 쓰는 글의 번들까지 무거워진다 (`MermaidDiagram` 참고) |
@@ -207,6 +208,7 @@ type ActionResult<T = void> =
 ### 색
 
 - Tailwind **기본 팔레트를 우선** 사용한다. 포인트 컬러는 `orange-500`
+- **주황을 글자색으로 쓸 때는 `orange-700`이다.** `orange-500`은 흰 배경에서 2.9:1, `orange-600`은 3.6:1로 본문 크기 글자의 기준(4.5:1)에 못 미친다. 흰 글자를 올리는 주황 배경도 `orange-700` 이상을 쓴다(`Button` primary). `orange-500`은 아이콘·포커스 링·hover 같은 글자가 아닌 곳에 쓴다
 - 기본 팔레트에 없거나 시맨틱 이름이 필요할 때만 `globals.css`의 `@theme inline`에 토큰을 추가한다 (`surface`, `code-bg` 등)
 - **임의 hex를 새로 쓰지 않는다** (`bg-[#eee]`). 필요한 색이 팔레트에 없다면 정말 필요한지부터 의심하고, 필요하면 `@theme`에 토큰으로 추가한다 (Mac 코드블록 색·에디터 푸터 그림자는 이미 토큰이다: `code-block*`, `mac-*`, `shadow-editor-footer`)
 
@@ -218,7 +220,9 @@ type ActionResult<T = void> =
 |---|---|---|
 | primary | `text-gray-900` | 제목, 본문 |
 | secondary | `text-gray-500` | 날짜, 메타 정보 |
-| muted | `text-gray-400` | 비활성, placeholder |
+| muted | `text-gray-400` | 비활성, placeholder, 장식용 아이콘·구분점 |
+
+`gray-400`은 흰 배경에서 대비가 2.6:1이라 **읽어야 하는 글자에는 쓰지 않는다.** 작은 힌트·카운터·저작권 문구도 `gray-500`이다. 회색 배경 위의 `gray-500`은 `gray-50`까지만 기준을 넘는다(`gray-100` 위는 4.39:1).
 
 > 예외: 읽기 화면 본문(`.prose`)은 typography의 `--tw-prose-body` = **gray-700**이다. 장문 가독성용 값이라 3단 체계와 별개로 두며, 감싸는 div에 `text-gray-900`을 걸어도 본문에는 닿지 않는다.
 
@@ -249,6 +253,7 @@ type ActionResult<T = void> =
 
 - **인라인 `style`은 런타임 계산값에만** 쓴다. 정적인 값은 전부 Tailwind 유틸리티로 (허용 예: 스켈레톤의 동적 너비)
 - 본문 타이포(`.prose`) 오버라이드는 `globals.css`가 단일 출처다. `prose`는 `PostContent`(읽기)·`TiptapEditor`(편집)·뉴스 상세 래퍼 세 곳에만 붙인다. **한 본문에 두 번 겹치지 않는다** — 중첩되면 안쪽 `.prose`가 자기 `font-size`를 다시 선언해 바깥 `prose-lg`가 죽는다. `.prose` 오버라이드에 `!important`나 긴 선택자를 쓰지 않는다(레이어 밖이라 무조건 이긴다)
+- **Pretendard는 `pretendard` 패키지의 dynamic-subset CSS를 루트 `layout.tsx`에서 import한다.** CDN CSS를 `@import`하면 렌더링을 막는 외부 요청이 한 단계 더 생긴다
 - **`italic`을 쓰지 않는다.** Pretendard에 이탤릭이 없어 합성 oblique가 나오고 한글에서 뭉개진다
 - 아이콘은 **`lucide-react`만** 쓴다. 다른 아이콘 라이브러리를 추가하지 않는다
 - 버튼 커서는 `globals.css`가 전역으로 정한다 (`button:not(:disabled)`·`select:not(:disabled)`·`summary` → pointer, `:disabled` → not-allowed). 컴포넌트마다 `cursor-pointer`를 다시 붙이지 않는다

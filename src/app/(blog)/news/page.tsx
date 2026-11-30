@@ -98,7 +98,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
         {newsList.length > 0 ? (
           <div className="flex flex-col divide-y divide-gray-100">
             {newsList.map((news) => (
-              <NewsCard key={news.id} news={news} />
+              <NewsCard key={news.id} news={news} titleAs="h2" />
             ))}
           </div>
         ) : (

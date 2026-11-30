@@ -193,7 +193,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
         <Search aria-hidden="true" className="size-4" />
         검색
         {isMac !== null && (
-          <kbd className="ml-1 hidden rounded bg-gray-100 px-1.5 py-0.5 font-sans text-xs text-gray-500 lg:inline">
+          <kbd className="ml-1 hidden rounded bg-gray-50 px-1.5 py-0.5 font-sans text-xs text-gray-500 lg:inline">
             {isMac ? '⌘K' : 'Ctrl K'}
           </kbd>
         )}
@@ -302,7 +302,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
             )}
           </div>
 
-          <div className="hidden shrink-0 items-center gap-4 border-t border-gray-100 px-5 py-2.5 text-xs text-gray-400 lg:flex">
+          <div className="hidden shrink-0 items-center gap-4 border-t border-gray-100 px-5 py-2.5 text-xs text-gray-500 lg:flex">
             <span>↑↓ 이동</span>
             <span>Enter 열기</span>
             <span>Esc 닫기</span>

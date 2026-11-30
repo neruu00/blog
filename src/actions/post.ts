@@ -460,6 +460,7 @@ export async function deletePost(postId: string): Promise<ActionResult> {
       await revalidateSeriesPosts([seriesId]);
     }
 
+    revalidatePath(`/posts/${postId}`);
     revalidatePath('/posts');
     revalidatePath('/');
 

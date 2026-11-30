@@ -23,7 +23,7 @@ export default function ProfileButton({ session }: { session: Session }) {
               className="object-cover"
             />
           ) : (
-            <span className="text-xs font-bold text-gray-400">
+            <span className="text-xs font-bold text-gray-500">
               {session.user.name?.[0]?.toUpperCase() || 'U'}
             </span>
           )}

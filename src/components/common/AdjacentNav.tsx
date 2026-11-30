@@ -26,7 +26,7 @@ export default function AdjacentNav({ prev, next, prevLabel, nextLabel }: Adjace
     <nav className="mt-12 grid grid-cols-1 gap-4 border-t border-gray-100 pt-6 md:grid-cols-2">
       {prev ? (
         <Link href={prev.href} className="group flex min-w-0 flex-col gap-1">
-          <span className="flex items-center gap-1 text-xs text-gray-400">
+          <span className="flex items-center gap-1 text-xs text-gray-500">
             <ChevronLeft className="h-3.5 w-3.5" />
             {prevLabel}
           </span>
@@ -40,7 +40,7 @@ export default function AdjacentNav({ prev, next, prevLabel, nextLabel }: Adjace
 
       {next ? (
         <Link href={next.href} className="group flex min-w-0 flex-col items-end gap-1">
-          <span className="flex items-center gap-1 text-xs text-gray-400">
+          <span className="flex items-center gap-1 text-xs text-gray-500">
             {nextLabel}
             <ChevronRight className="h-3.5 w-3.5" />
           </span>

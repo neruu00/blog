@@ -39,7 +39,7 @@ export default function TableOfContents({ items, variant = 'sidebar' }: TableOfC
               }
             }}
             className={`transition-colors hover:text-orange-500 ${
-              activeId === item.id ? 'font-medium text-orange-500' : ''
+              activeId === item.id ? 'font-medium text-orange-700' : ''
             }`}
           >
             {item.text}

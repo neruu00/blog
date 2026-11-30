@@ -15,7 +15,7 @@ type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'destructive';
 type ButtonSize = 'sm' | 'md' | 'icon';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-orange-500 text-white hover:bg-orange-600 disabled:bg-gray-300',
+  primary: 'bg-orange-700 text-white hover:bg-orange-800 disabled:bg-gray-300',
   outline: 'border border-gray-200 bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-50',
   ghost:
     'text-gray-500 hover:bg-gray-100 hover:text-gray-900 aria-pressed:bg-orange-100 aria-pressed:text-orange-600 disabled:opacity-50',

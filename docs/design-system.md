@@ -23,6 +23,8 @@
 | **메인 포인트** | `orange-500` |
 | 호버 포인트 | `orange-600` |
 | 액티브 포인트 | `orange-700` |
+| 글자색 포인트 | `orange-700` — 링크, 목차 현재 항목, 로고 `.log`. `orange-500`·`600`은 흰 배경 대비 미달 |
+| 선택 상태 | `bg-orange-100 text-orange-800` — 활성 필터 칩, 현재 페이지 번호 |
 
 ### 상태 색
 
@@ -66,7 +68,7 @@
 | 본문 소제목 (H3 대응 h4) | `text-lg font-bold` | 에디터 내 ### 헤딩 |
 | 본문 | `text-base` | 게시글 본문 |
 | 캡션/메타 | `text-sm text-gray-500` | 날짜, 태그 |
-| 작은 텍스트 | `text-xs text-gray-400` | 카운터, 힌트 |
+| 작은 텍스트 | `text-xs text-gray-500` | 카운터, 힌트 |
 
 ### 본문 스타일 (.prose)
 
@@ -125,7 +127,7 @@ Tiptap의 listItem은 항상 `<li><p>…</p></li>`로 렌더링된다. typograph
 
 ### 코드블록
 
-어두운 표면(`code-block` 토큰) + Mac 헤더는 의도한 대비 요소다. 프레임 마크업은 `CodeBlockFrame` 하나가 단일 출처이며, 에디터 NodeView와 읽기 화면(`StaticCodeBlock`)이 공유한다. **그림자는 쓰지 않는다** — 배경 대비만으로 충분히 구분되며, "그림자는 떠 있는 요소에만" 규칙의 예외가 아니다. 구문 강조 테마는 `layout.tsx`가 `highlight.js/styles/atom-one-dark.css`를 전역으로 로드한다.
+어두운 표면(`code-block` 토큰) + Mac 헤더는 의도한 대비 요소다. 프레임 마크업은 `CodeBlockFrame` 하나가 단일 출처이며, 에디터 NodeView와 읽기 화면(`StaticCodeBlock`)이 공유한다. **그림자는 쓰지 않는다** — 배경 대비만으로 충분히 구분되며, "그림자는 떠 있는 요소에만" 규칙의 예외가 아니다. 구문 강조 테마는 `layout.tsx`가 `highlight.js/styles/atom-one-dark.css`를 전역으로 로드한다. 테마의 주석색은 배경 대비가 2.75:1이라 `globals.css`에서 `gray-400`으로 덮고 기울임도 끈다. 헤더의 언어 이름은 `text-neutral-400`이다.
 
 ## 에디터 전용 스타일
 
@@ -209,7 +211,7 @@ Tiptap의 listItem은 항상 `<li><p>…</p></li>`로 렌더링된다. typograph
 
 | variant | 스타일 | 사용처 |
 |---|---|---|
-| `primary` (기본) | `bg-orange-500 text-white hover:bg-orange-600`, disabled `bg-gray-300` | 게시하기/수정하기, 다시 시도, 홈으로, 확인, 테이블 생성 |
+| `primary` (기본) | `bg-orange-700 text-white hover:bg-orange-800`, disabled `bg-gray-300` | 게시하기/수정하기, 다시 시도, 홈으로, 확인, 테이블 생성 |
 | `outline` | `border border-gray-200 bg-white text-gray-900 hover:bg-gray-50` | 임시저장, 내보내기, 수정, 전체 글 보기, 로그인 |
 | `ghost` | `text-gray-500 hover:bg-gray-100 hover:text-gray-900` | 취소, 뒤로가기, 아이콘 버튼 전반, 에디터 툴바 |
 | `destructive` | `bg-red-500 text-white hover:bg-red-600` | 게시글 삭제, 삭제 확인 |
@@ -235,7 +237,7 @@ Tiptap의 listItem은 항상 `<li><p>…</p></li>`로 렌더링된다. typograph
 **커서는 컴포넌트가 아니라 `globals.css`가 전역으로 정한다**: `button:not(:disabled), select:not(:disabled)` → `pointer`, `button:disabled` → `not-allowed`. 컴포넌트마다 `cursor-pointer`를 붙이지 않는다.
 
 - 위험한 아이콘 버튼은 `variant="ghost"` + `text-red-500 hover:bg-red-50`
-- 본문 텍스트 링크에는 Button이 아니라 `<Link className="text-orange-500 hover:underline">`를 쓴다
+- 본문 텍스트 링크에는 Button이 아니라 `<Link className="text-orange-700 hover:underline">`를 쓴다
 
 ### Button을 쓰지 않는 예외
 

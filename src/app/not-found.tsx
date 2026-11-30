@@ -8,7 +8,7 @@ import Button from '@/components/ui/Button';
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <p className="mb-3 text-5xl font-bold tracking-tight text-orange-500">404</p>
+      <p className="mb-3 text-5xl font-bold tracking-tight text-orange-600">404</p>
       <h1 className="mb-2 text-xl font-bold text-gray-900">페이지를 찾을 수 없습니다</h1>
       <p className="mb-8 text-sm text-gray-500">주소가 바뀌었거나 삭제된 글일 수 있습니다.</p>
 

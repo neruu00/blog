@@ -31,9 +31,9 @@ export default function PostSeriesList({ series, currentPostId }: PostSeriesList
 
           return (
             <li key={post.id} className="flex gap-2 text-sm">
-              <span className="w-5 flex-shrink-0 text-right text-gray-400">{index + 1}.</span>
+              <span className="w-5 flex-shrink-0 text-right text-gray-500">{index + 1}.</span>
               {isCurrent ? (
-                <span aria-current="page" className="min-w-0 font-medium text-orange-500">
+                <span aria-current="page" className="min-w-0 font-medium text-orange-700">
                   {post.title}
                 </span>
               ) : (

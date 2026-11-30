@@ -154,7 +154,7 @@ export default function SeriesDialog({
                   className="accent-orange-500"
                 />
                 <span className="min-w-0 flex-1 truncate">{series.title}</span>
-                <span className="flex-shrink-0 text-xs text-gray-400">{series.posts.length}편</span>
+                <span className="flex-shrink-0 text-xs text-gray-500">{series.posts.length}편</span>
               </label>
             ))}
 

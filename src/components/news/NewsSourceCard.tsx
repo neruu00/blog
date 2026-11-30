@@ -42,7 +42,7 @@ export default function NewsSourceCard({
           {title}
         </p>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-500">{description}</p>
-        <span className="mt-4 flex items-center gap-2 text-xs text-gray-400">
+        <span className="mt-4 flex items-center gap-2 text-xs text-gray-500">
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           {hostname}
         </span>
