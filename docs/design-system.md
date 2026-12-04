@@ -252,7 +252,7 @@ Tiptap의 listItem은 항상 `<li><p>…</p></li>`로 렌더링된다. typograph
 **커서는 컴포넌트가 아니라 `globals.css`가 전역으로 정한다**: `button:not(:disabled), select:not(:disabled)` → `pointer`, `button:disabled` → `not-allowed`. 컴포넌트마다 `cursor-pointer`를 붙이지 않는다.
 
 - 위험한 아이콘 버튼은 `variant="ghost"` + `text-red-500 hover:bg-red-50`
-- 본문 텍스트 링크에는 Button이 아니라 `<Link className="text-accent-text hover:underline">`를 쓴다
+- 본문 외부의 텍스트 링크에는 Button 대신 `<Link className="link-text">`를 쓴다. 밑줄 영역을 미리 확보하고 hover 시 밑줄 색상만 바꿔 밑줄이 서서히 나타나게 한다
 
 ### Button을 쓰지 않는 예외
 
@@ -367,6 +367,10 @@ focus:border-ring focus:ring-1 focus:ring-ring outline-none
 | 패널 진입 | `animate-pop-in`(투명도 + 96% 크기에서 시작), `origin-*`으로 열리는 기준점을 맞춘다 | `DropdownMenu`, `Modal` 본체 |
 | 배경 진입 | `animate-fade-in` | `Modal` 배경 |
 | 토스트 진입 | `animate-slide-in` | `ToastContainer` |
+| 드로어 배경 진입 | `animate-fade-in` | `MobileHeader` 드로어 배경 |
+| 링크 밑줄 | `link-text`(밑줄 색상 전환) | 본문 외부 텍스트 링크 |
+| 읽기 진행률 | `.reading-progress`(scroll-driven animation) | 게시글 상세 `ReadingProgress` |
+| 헤딩 앵커 | hover·포커스 시 `#` 앵커가 `opacity`로 나타남 | `PostContent` 헤딩 |
 
 - 선택 표시는 브라우저에서 위치를 측정한 뒤 렌더링된다. 초기 HTML에서는 활성 항목이 자체 배경을 사용하고, 표시 위치가 잡히면 컨테이너의 `data-indicator`를 기준으로 `in-data-[indicator]:bg-transparent`를 적용해 자체 배경을 끈다. 새 표시를 추가할 때도 이 두 단계를 지켜야 JS가 실행되기 전에 활성 상태가 사라지지 않는다
 - 진입 애니메이션은 조건부 렌더링으로 마운트되는 요소이므로 keyframes로 처리한다. 닫힘 애니메이션은 없다

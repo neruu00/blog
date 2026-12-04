@@ -57,6 +57,12 @@ Google OAuth(next-auth v4) + Supabase Adapter를 사용한다. 세션은 JWT 전
 - 에디터의 Heading Shift(`#` → h2)를 반영한 계층 매핑: h2=L1, h3=L2, h4=L3
 - **헤딩 id는 `PostContent`가 서버 렌더링 시 붙인다.** 페이지가 `extractTocFromTiptap` 결과 하나를 `TableOfContents`와 `PostContent` 양쪽에 넘기므로 id가 항상 일치한다. 텍스트가 없는 헤딩은 양쪽 모두 건너뛴다
 - `IntersectionObserver`로 현재 위치를 하이라이트하고, 클릭하면 스무스 스크롤한다. 헤딩에 `scroll-mt-24`를 적용해 고정 헤더 여백을 확보한다
+- 헤딩에 마우스를 올리거나 키보드 포커스를 두면 제목 옆에 `#` 앵커가 나타난다. 섹션 주소를 복사해 공유할 때 사용한다. prose 링크 스타일은 `not-prose`로 비활성화한다
+
+### 상세 페이지 — 읽기 진행 막대
+
+- 화면 맨 위에 `ReadingProgress` 막대가 고정되어 스크롤한 만큼 왼쪽부터 차오른다. CSS scroll-driven animation(`animation-timeline: scroll()`)으로 구현하므로 JS를 사용하지 않는다
+- 지원하지 않는 브라우저에서는 막대를 숨긴다. 사용자의 스크롤을 그대로 반영하는 표시이므로 모션 최소화 설정에서도 끄지 않는다
 
 ### 상세 페이지 — 이전/다음 글
 
