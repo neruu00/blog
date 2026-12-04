@@ -4,6 +4,7 @@
  */
 
 import EmptyState from '@/components/common/EmptyState';
+import RowList from '@/components/common/RowList';
 import SectionHeader from '@/components/common/SectionHeader';
 import NewsCard from '@/components/news/NewsCard';
 import PostCard from '@/components/post/PostCard';
@@ -53,11 +54,11 @@ export default async function HomePage() {
         <SectionHeader title="최신 기술 뉴스" href="/news" />
 
         {newsList.length > 0 ? (
-          <div className="flex flex-col divide-y divide-divider">
+          <RowList>
             {newsList.map((news) => (
               <NewsCard key={news.id} news={news} />
             ))}
-          </div>
+          </RowList>
         ) : (
           <EmptyState message="뉴스가 아직 수집되지 않았습니다.">
             <p className="text-sm text-fg-muted">새 뉴스가 수집되면 자동으로 표시됩니다.</p>
@@ -69,11 +70,11 @@ export default async function HomePage() {
         <SectionHeader title="최신 글" href="/posts" />
 
         {formattedPosts.length > 0 ? (
-          <div className="flex flex-col divide-y divide-divider">
+          <RowList>
             {formattedPosts.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}
-          </div>
+          </RowList>
         ) : (
           <EmptyState message="아직 작성된 글이 없습니다." />
         )}

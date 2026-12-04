@@ -256,13 +256,17 @@ Tiptap의 listItem은 항상 `<li><p>…</p></li>`로 렌더링된다. typograph
 
 ### Button을 쓰지 않는 예외
 
-- `layout/ProfileButton` — 사이드바의 '행'이므로 NavLinks와 같은 형태다. Button으로 감싸면 오버라이드가 variant보다 길어진다
+- `layout/ProfileButton` — 사이드바의 '행'이므로 `NavLinks`와 같은 스타일을 쓴다. 두 컴포넌트는 `lib/constants/nav.ts`의 `NAV_ROW_CLASS`·`NAV_ROW_IDLE_CLASS`를 공유한다
 - `layout/FloatingActionButton`, `common/Pagination`, `ui/FilterChip` — FAB·페이지 링크·필터 알약마다 고유한 형태가 있다
-- `editor/TagInputField`의 태그 칩 안 X, `ui/DropdownMenu.Item` — 상위 컴포넌트에 종속된 내부 요소
+- `editor/TagInputField`의 태그 칩 안 X, `editor/SeriesOrderList`의 드래그 핸들, `ui/DropdownMenu.Item` — 상위 컴포넌트에 종속된 내부 요소
 
 ### 카드
 
-목록 카드(PostCard, NewsCard)는 박스가 아니라 **플랫 리스트 항목**이다. 컨테이너의 `divide-y divide-divider`로 구분하고, hover는 제목 색 전환(`group-hover:text-accent-text`)으로 표현한다. 테두리·그림자·배경 박스는 쓰지 않는다. 예외로 `PostCard`는 hover 때 항목 전체에 `surface-alt` 배경을 깐다(`accent-soft`를 깔면 메타 정보의 `fg-muted`가 기준에 못 미친다). 여백(`px-3 py-row`)은 article이 아니라 링크에 줘서 배경이 구분선 사이를 빈틈없이 채우게 하고, `-mx-3`으로 글자 시작선을 목록 밖 요소와 맞춘다.
+목록 카드(PostCard, NewsCard)는 박스가 아니라 **플랫 리스트 항목**이다. 행 구조는 `common/RowList`(구분선 `divide-y divide-divider`)와 `common/RowLink`(한 줄짜리 행)가 맡고, 카드는 내부 콘텐츠만 렌더링한다. 테두리·그림자·배경 박스는 쓰지 않는다.
+
+- hover 시 행 전체에 `surface-alt` 배경이 적용되고, 제목은 `group-hover:text-accent-text`로 색상이 바뀐다. `accent-soft`를 적용하면 메타 정보의 `fg-muted`가 기준을 충족하지 못한다
+- 여백(`px-3 py-row`)은 article이 아니라 링크에 적용해 배경이 구분선 사이를 빈틈없이 채우도록 하고, `-mx-3`으로 텍스트 시작선을 목록 밖 요소와 맞춘다
+- 제목이 한 줄인 목록(`NewsCard`)은 `dense`로 `py-row-dense`를 쓴다
 
 `PostCard`에는 본문 요약·태그·시리즈를 넣지 않는다. 제목 아래 한 줄에 날짜·조회수를 `text-fg-muted` 텍스트로 표시한다. 시리즈는 게시글 상세의 시리즈 목록과 검색 미리 보기에서 보여준다. 태그는 게시글 상세 화면에서 보여주고, 목록에서는 검색(`PostSearch`)에만 쓴다.
 
@@ -321,6 +325,7 @@ focus:border-ring focus:ring-1 focus:ring-ring outline-none
 | `tight` | 8px | 8px | 하나의 단위로 읽히는 줄 사이 | 페이지 제목↔설명, 다이얼로그 제목↔본문 |
 | `panel` | 16px | 20px | 배경이 있는 영역의 안쪽 여백 | `CollapsiblePanel`, 모달, 뉴스 원문 박스 |
 | `row` | 20px | 20px | 목록 행의 위아래 여백 | `PostCard` |
+| `row-dense` | 12px | 12px | 제목이 한 줄인 촘촘한 목록 행 | `NewsCard` |
 
 버튼 안쪽, 아이콘과 텍스트 사이, 칩 사이처럼 **컴포넌트 내부 간격**에만 Tailwind 숫자(`gap-2`, `px-3`)를 쓴다. 본문(`.prose`) 안의 간격은 글자 크기에 비례하는 `em` 값으로 `globals.css`에서 정의한다.
 

@@ -89,8 +89,9 @@
   --spacing-tight: calc(var(--spacing) * 2);
   /* 회색 패널·카드처럼 배경이 있는 면의 안쪽 여백 */
   --spacing-panel: var(--layout-panel);
-  /* 목록 행(PostCard·NewsCard)의 위아래 여백 */
+  /* 목록 행(RowLink)의 위아래 여백. row-dense는 제목 한 줄짜리 촘촘한 목록(NewsCard)용 */
   --spacing-row: calc(var(--spacing) * 5);
+  --spacing-row-dense: calc(var(--spacing) * 3);
 }
 
 /* 모서리·그림자·easing. inline이 아니어야 CSS 변수로도 남는다 */

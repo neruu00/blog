@@ -6,7 +6,8 @@ import ActiveIndicator from '@/components/ui/ActiveIndicator';
 import LinkPendingSpinner from '@/components/ui/LinkPendingSpinner';
 import { useActiveIndicator } from '@/hooks/useActiveIndicator';
 import { useActiveNav } from '@/hooks/useActiveNav';
-import { NAV_ITEMS } from '@/lib/constants/nav';
+import { NAV_ITEMS, NAV_ROW_CLASS, NAV_ROW_IDLE_CLASS } from '@/lib/constants/nav';
+import { cn } from '@/lib/utils';
 
 export default function NavLinks() {
   const isActive = useActiveNav();
@@ -27,11 +28,12 @@ export default function NavLinks() {
             key={href}
             href={href}
             aria-current={active ? 'page' : undefined}
-            className={`relative flex items-center gap-3 rounded-control px-4 py-3 text-sm font-medium transition-colors ${
+            className={cn(
+              NAV_ROW_CLASS,
               active
                 ? 'bg-accent-soft text-accent-text in-data-[indicator]:bg-transparent'
-                : 'text-fg-muted hover:bg-surface-alt hover:text-fg'
-            }`}
+                : NAV_ROW_IDLE_CLASS,
+            )}
           >
             <Icon aria-hidden="true" className="h-5 w-5" />
             {label}

@@ -5,8 +5,8 @@
 
 import ReactMarkdown from 'react-markdown';
 
-import MermaidDiagram from '@/components/editor/extensions/MermaidDiagram';
-import StaticCodeBlock from '@/components/post/StaticCodeBlock';
+import MermaidDiagram from '@/components/content/MermaidDiagram';
+import StaticCodeBlock from '@/components/content/StaticCodeBlock';
 
 interface NewsContentProps {
   content: string;
