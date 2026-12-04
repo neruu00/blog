@@ -132,7 +132,8 @@ export async function createPost(formData: FormData) {
 | `Tooltip` / `Skeleton` | `ui/` | 툴팁 / 로딩 스켈레톤 |
 | `Spinner` | `ui/` | **모든 스피너의 단일 출처** — size: sm/md. 들어올 내용의 모양을 미리 그릴 수 있으면 `Skeleton`, 자리는 잡혔고 기다림만 알리면 될 때 `Spinner` |
 | `LinkPendingSpinner` | `ui/` | `next/link` 안에 넣으면 그 링크로 이동하는 동안 스피너를 보여준다(`useLinkStatus`). `overlay`는 크기가 고정된 칸을 덮는다. `NavLinks`·`FilterChip`·`Pagination`이 쓴다 |
-| `Reveal` | `ui/` | **유일한 애니메이션 프리미티브** — 스크롤 진입 시 페이드 업. 새 효과를 만들기 전에 이걸 먼저 본다. 라이브러리 없이 `useInViewOnce` + CSS |
+| `ActiveIndicator` | `ui/` | 선택된 항목 뒤로 미끄러져 이동하는 표시. `useActiveIndicator`의 ref를 컨테이너에 걸고 `aria-current`가 붙은 항목을 따라간다. 내비·필터 칩·목차가 쓴다 |
+| `Reveal` | `ui/` | 스크롤 진입 시 페이드 업. 라이브러리 없이 `useInViewOnce` + CSS. 그 밖의 모션 패턴은 `docs/design-system.md`의 모션 절을 먼저 본다 |
 
 **승격 규칙**: 같은 구조를 **두 번째로** 작성하게 되는 순간이 공용화 시점이다. 컴포넌트로 추출해 `common/`(조합형) 또는 `ui/`(프리미티브)에 넣고, **이 표에 한 줄 추가한다.** 표에 없는 공용 컴포넌트는 다음 작업자에게 존재하지 않는 것과 같다.
 

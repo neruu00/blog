@@ -352,3 +352,16 @@ focus:border-ring focus:ring-1 focus:ring-ring outline-none
 | `ease-spring` | `cubic-bezier(0.34, 1.4, 0.64, 1)` | 선택 표시가 이동할 때처럼 살짝 튕긴 뒤 멈추는 움직임 |
 
 `transition-colors`만 쓰면 `--duration-base`와 `ease-standard`가 적용된다(`@theme`의 `--default-transition-*`). 모든 모션은 `prefers-reduced-motion` 설정을 따른다.
+
+### 인터랙션 패턴
+
+| 패턴 | 구현 | 사용처 |
+|---|---|---|
+| 눌림 | `active:not-disabled:scale-97`, 모션 최소화 설정에서는 비활성화한다 | 모든 `Button` |
+| 슬라이딩 선택 표시 | `ActiveIndicator` + `useActiveIndicator`. `aria-current`가 지정된 항목 뒤로 `slow`·`spring`을 적용해 이동한다 | `NavLinks`(배경), `FilterChipGroup`(알약 배경), `TableOfContents`(왼쪽 막대) |
+| 패널 진입 | `animate-pop-in`(투명도 + 96% 크기에서 시작), `origin-*`으로 열리는 기준점을 맞춘다 | `DropdownMenu`, `Modal` 본체 |
+| 배경 진입 | `animate-fade-in` | `Modal` 배경 |
+| 토스트 진입 | `animate-slide-in` | `ToastContainer` |
+
+- 선택 표시는 브라우저에서 위치를 측정한 뒤 렌더링된다. 초기 HTML에서는 활성 항목이 자체 배경을 사용하고, 표시 위치가 잡히면 컨테이너의 `data-indicator`를 기준으로 `in-data-[indicator]:bg-transparent`를 적용해 자체 배경을 끈다. 새 표시를 추가할 때도 이 두 단계를 지켜야 JS가 실행되기 전에 활성 상태가 사라지지 않는다
+- 진입 애니메이션은 조건부 렌더링으로 마운트되는 요소이므로 keyframes로 처리한다. 닫힘 애니메이션은 없다
