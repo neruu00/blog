@@ -112,6 +112,8 @@ export async function createPost(formData: FormData) {
 
 **UI를 만들기 전에 아래 인벤토리를 먼저 확인한다.** 여기 있는 것과 비슷한 걸 페이지 안에 인라인으로 다시 만들지 않는다 — 그게 이 표가 존재하는 이유다.
 
+**`/ui` 쇼룸에서 컴포넌트의 실제 모습과 코드를 확인할 수 있다**(`src/app/(lab)/ui/`). `ui/` 컴포넌트를 추가하거나 API를 변경하면 `_registry/registry.ts`의 항목과 `_examples/`의 예시도 함께 수정한다. 예시는 실제 컴포넌트를 import하며, 서버 액션을 호출하는 컴포넌트는 넣지 않는다.
+
 | 컴포넌트 | 위치 | 용도 |
 |---|---|---|
 | `EmptyState` | `common/` | 빈 목록 플레이스홀더 (점선 박스 + 안내 문구, 액션은 children) |
