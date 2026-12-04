@@ -8,7 +8,7 @@ import { useToastStore } from '@/stores/useToastStore';
 const TOAST_STYLES = {
   success: 'border-green-200 bg-green-50 text-green-800',
   error: 'border-red-200 bg-red-50 text-red-800',
-  info: 'border-orange-200 bg-orange-50 text-orange-800',
+  info: 'border-accent/30 bg-accent-soft text-selected-text',
 } as const;
 
 const TOAST_ICONS = {
@@ -25,11 +25,11 @@ export default function ToastContainer() {
 
   return (
     // 모바일은 상단 헤더 아래 전체 폭, md 이상은 오른쪽 아래 FAB 열의 왼쪽에 띄운다
-    <div className="inset-x-float top-below-header md:right-beside-fab md:bottom-float fixed z-[100] flex flex-col gap-3 md:inset-x-auto md:top-auto">
+    <div className="fixed inset-x-float top-below-header z-[100] flex flex-col gap-3 md:inset-x-auto md:top-auto md:right-beside-fab md:bottom-float">
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`animate-slide-in flex items-center gap-3 rounded-xl border px-4 py-3 shadow-lg backdrop-blur-sm ${TOAST_STYLES[toast.type]}`}
+          className={`animate-slide-in flex items-center gap-3 rounded-surface border px-4 py-3 shadow-float backdrop-blur-sm ${TOAST_STYLES[toast.type]}`}
           role="alert"
         >
           <span className="text-base leading-none font-bold">{TOAST_ICONS[toast.type]}</span>

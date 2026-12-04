@@ -23,18 +23,18 @@ export default function BlogError({
   }, [error]);
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col items-center py-20 text-center">
-      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-orange-50">
-        <AlertTriangle className="h-7 w-7 text-orange-500" />
+    <div className="mx-auto flex max-w-lg flex-col items-center py-section text-center">
+      <div className="mb-group flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft">
+        <AlertTriangle className="h-7 w-7 text-accent-text" />
       </div>
 
-      <h1 className="mb-2 text-xl font-bold text-gray-900">문제가 발생했습니다</h1>
-      <p className="mb-8 text-sm leading-relaxed text-gray-500">
+      <h1 className="mb-tight text-xl font-bold text-fg">문제가 발생했습니다</h1>
+      <p className="mb-block text-sm leading-relaxed text-fg-muted">
         데이터를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.
         {error.digest && (
           <>
             <br />
-            <span className="text-xs text-gray-500">오류 코드: {error.digest}</span>
+            <span className="text-xs text-fg-muted">오류 코드: {error.digest}</span>
           </>
         )}
       </p>

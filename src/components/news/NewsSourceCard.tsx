@@ -35,14 +35,14 @@ export default function NewsSourceCard({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative flex min-h-36 overflow-hidden rounded-lg border border-gray-200 bg-white transition-colors hover:border-orange-300"
+      className="group relative flex min-h-36 overflow-hidden rounded-surface border border-border bg-surface transition-colors hover:border-accent/30"
     >
       <div className="relative z-10 w-[72%] min-w-0 p-5 sm:w-[65%]">
-        <p className="line-clamp-2 font-semibold text-gray-900 transition-colors group-hover:text-orange-600">
+        <p className="line-clamp-2 font-semibold text-fg transition-colors group-hover:text-accent-text">
           {title}
         </p>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-500">{description}</p>
-        <span className="mt-4 flex items-center gap-2 text-xs text-gray-500">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-fg-muted">{description}</p>
+        <span className="mt-4 flex items-center gap-2 text-xs text-fg-muted">
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           {hostname}
         </span>
@@ -51,13 +51,13 @@ export default function NewsSourceCard({
       <div className="absolute inset-y-0 right-0 flex w-[45%] items-center justify-end overflow-hidden">
         {imageFailed ? (
           source === 'javascript' ? (
-            <div className="bg-javascript flex aspect-square h-full max-w-full items-end justify-end p-3">
-              <span className="text-4xl font-bold tracking-tighter text-gray-900">JS</span>
+            <div className="flex aspect-square h-full max-w-full items-end justify-end bg-javascript p-3">
+              <span className="text-4xl font-bold tracking-tighter text-fg">JS</span>
             </div>
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-orange-50 px-3 text-center">
-              <Newspaper className="h-6 w-6 text-orange-600" aria-hidden="true" />
-              <span className="text-xs font-medium text-orange-700">{sourceLabel}</span>
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-accent-soft px-3 text-center">
+              <Newspaper className="h-6 w-6 text-accent-text" aria-hidden="true" />
+              <span className="text-xs font-medium text-accent-text">{sourceLabel}</span>
             </div>
           )
         ) : (

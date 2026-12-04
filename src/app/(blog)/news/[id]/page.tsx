@@ -76,24 +76,24 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
     <div>
       <BackLink href="/news">뉴스 목록으로</BackLink>
 
-      <header className="mb-10 border-b border-gray-100 pb-8">
-        <div className="mb-4">
+      <header className="mb-block border-b border-divider pb-group">
+        <div className="mb-stack">
           <TagBadge tag={sourceLabel} hash={false} />
         </div>
 
-        <h1 className="page-title mb-4">{news.title}</h1>
+        <h1 className="mb-stack page-title">{news.title}</h1>
 
-        <time dateTime={news.publishedAt.toISOString()} className="text-sm text-gray-500">
+        <time dateTime={news.publishedAt.toISOString()} className="text-sm text-fg-muted">
           {formatDateKo(news.publishedAt)}
         </time>
       </header>
 
-      <section className="mb-12">
+      <section className="mb-block">
         <NewsContent content={news.content} />
       </section>
 
-      <footer className="rounded-lg bg-gray-50 p-4 md:p-6">
-        <p className="mb-4 text-sm font-medium text-gray-500">원문 읽기</p>
+      <footer className="rounded-surface bg-surface-alt p-panel">
+        <p className="mb-stack text-sm font-medium text-fg-muted">원문 읽기</p>
         <div className="space-y-3">
           {isValidOriginalUrl && (
             <NewsSourceCard

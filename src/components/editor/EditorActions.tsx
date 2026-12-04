@@ -21,7 +21,7 @@ interface EditorActionsProps {
 }
 
 const FLOATING =
-  'rounded-full shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl disabled:translate-y-0 disabled:shadow-lg';
+  'rounded-full shadow-float transition-all duration-slow hover:-translate-y-1 hover:shadow-overlay disabled:translate-y-0 disabled:shadow-float';
 
 export default function EditorActions({
   mode,
@@ -35,7 +35,7 @@ export default function EditorActions({
   return (
     <div
       data-editor-actions
-      className="right-float bottom-float fixed z-50 flex flex-col items-center gap-3"
+      className="fixed right-float bottom-float z-50 flex flex-col items-center gap-3"
     >
       <Tooltip text="뒤로가기" position="left">
         <Button

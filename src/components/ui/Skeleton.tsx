@@ -12,5 +12,7 @@ interface SkeletonProps {
 }
 
 export default function Skeleton({ className, style }: SkeletonProps) {
-  return <div className={cn('animate-pulse rounded-md bg-gray-100', className)} style={style} />;
+  return (
+    <div className={cn('animate-pulse rounded-tag bg-surface-muted', className)} style={style} />
+  );
 }

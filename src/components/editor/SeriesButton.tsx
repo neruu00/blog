@@ -67,15 +67,17 @@ export default function SeriesButton({ options, postId }: SeriesButtonProps) {
     );
   }
 
-  // 옆의 제목 입력란(page-title)과 크기를 맞춘다. page-title은 글자색도 gray-900으로 지정해 주황색과 충돌하므로 크기만 별도로 지정한다
+  // 옆의 제목 입력란(page-title)과 크기를 맞춘다. page-title은 글자색도 fg로 지정해 강조색과 충돌하므로 크기만 별도로 지정한다
   return (
     <Button
       variant="ghost"
       aria-label={isMissing ? '삭제된 시리즈, 다시 선택하기' : `시리즈 ${selectedTitle}, 변경하기`}
       onClick={openDialog}
       className={cn(
-        'h-auto flex-shrink-0 px-1 text-2xl font-bold hover:bg-orange-50 md:text-3xl',
-        isMissing ? 'text-gray-400 hover:text-gray-500' : 'text-orange-700 hover:text-orange-800',
+        'h-auto flex-shrink-0 px-1 text-2xl font-bold hover:bg-accent-soft md:text-3xl',
+        isMissing
+          ? 'text-fg-subtle hover:text-fg-muted'
+          : 'text-accent-text hover:text-selected-text',
       )}
     >
       [{isMissing ? '삭제된 시리즈' : selectedTitle}]

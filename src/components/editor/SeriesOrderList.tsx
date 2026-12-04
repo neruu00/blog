@@ -89,12 +89,12 @@ export default function SeriesOrderList({
           key={row.id}
           data-series-row={row.isCurrent ? 'current' : 'other'}
           className={cn(
-            'flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm',
-            row.isCurrent ? 'bg-orange-50 font-medium text-orange-600' : 'text-gray-500',
+            'flex items-center gap-2 rounded-control px-2 py-1.5 text-sm',
+            row.isCurrent ? 'bg-accent-soft font-medium text-accent-text' : 'text-fg-muted',
             row.isCurrent && drag && 'opacity-50',
           )}
         >
-          <span className="w-5 flex-shrink-0 text-right text-gray-500">{rowIndex + 1}.</span>
+          <span className="w-5 flex-shrink-0 text-right text-fg-muted">{rowIndex + 1}.</span>
           <span className="min-w-0 flex-1 truncate">{row.title}</span>
           {row.isCurrent && posts.length > 0 && (
             <button
@@ -105,7 +105,7 @@ export default function SeriesOrderList({
               onPointerUp={handlePointerUp}
               onPointerCancel={() => setDrag(null)}
               onKeyDown={handleKeyDown}
-              className="flex-shrink-0 cursor-grab touch-none rounded p-1 text-orange-400 transition-colors hover:bg-orange-100 hover:text-orange-600 active:cursor-grabbing"
+              className="flex-shrink-0 cursor-grab touch-none rounded-tag p-1 text-accent-text transition-colors hover:bg-selected hover:text-selected-text active:cursor-grabbing"
             >
               <GripVertical className="size-4" />
             </button>
@@ -118,7 +118,7 @@ export default function SeriesOrderList({
           aria-hidden
           // 드래그 중 포인터 위치에서 계산하는 값이라 인라인 style을 쓴다
           style={{ top: drag.indicatorTop }}
-          className="pointer-events-none absolute inset-x-2 h-0.5 -translate-y-1/2 rounded-full bg-orange-500"
+          className="pointer-events-none absolute inset-x-2 h-0.5 -translate-y-1/2 rounded-full bg-accent"
         />
       )}
     </ol>

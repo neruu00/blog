@@ -26,7 +26,7 @@ export default function Spinner({ size = 'md', label = '불러오는 중', class
       role="status"
       aria-label={label}
       className={cn(
-        'animate-spin rounded-full border-orange-500 border-t-transparent',
+        'animate-spin rounded-full border-accent border-t-transparent',
         SIZE_CLASSES[size],
         className,
       )}

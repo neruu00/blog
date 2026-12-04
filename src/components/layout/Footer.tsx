@@ -5,9 +5,9 @@
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-100 py-10">
-      <div className="px-gutter max-w-content mx-auto flex flex-col items-center gap-4">
-        <p className="text-xs text-gray-500">© 2026 neruu00. All rights reserved.</p>
+    <footer className="border-t border-divider py-block">
+      <div className="mx-auto flex max-w-content flex-col items-center gap-4 px-gutter">
+        <p className="text-xs text-fg-muted">© 2026 neruu00. All rights reserved.</p>
       </div>
     </footer>
   );

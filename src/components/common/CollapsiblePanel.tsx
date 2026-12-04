@@ -26,15 +26,18 @@ export default function CollapsiblePanel({
   children,
 }: CollapsiblePanelProps) {
   return (
-    <details open={defaultOpen} className={cn('group rounded-xl bg-gray-50 px-5 py-4', className)}>
+    <details
+      open={defaultOpen}
+      className={cn('group rounded-surface bg-surface-alt p-panel', className)}
+    >
       <summary className="flex list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
-        <span className="flex flex-shrink-0 text-orange-500 [&>svg]:size-4" aria-hidden>
+        <span className="flex flex-shrink-0 text-accent-text [&>svg]:size-4" aria-hidden>
           {icon}
         </span>
-        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-gray-900">{title}</span>
-        {aside != null && <span className="flex-shrink-0 text-xs text-gray-500">{aside}</span>}
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-fg">{title}</span>
+        {aside != null && <span className="flex-shrink-0 text-xs text-fg-muted">{aside}</span>}
         <ChevronDown
-          className="size-4 flex-shrink-0 text-gray-400 transition-transform group-open:rotate-180"
+          className="size-4 flex-shrink-0 text-fg-subtle transition-transform group-open:rotate-180"
           aria-hidden
         />
       </summary>

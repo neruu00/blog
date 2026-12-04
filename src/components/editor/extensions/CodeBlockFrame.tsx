@@ -19,20 +19,20 @@ export default function CodeBlockFrame({
   children,
 }: CodeBlockFrameProps) {
   return (
-    <Wrapper className="bg-code-block my-6 overflow-hidden rounded-xl border border-neutral-800">
+    <Wrapper className="my-6 overflow-hidden rounded-surface border border-neutral-800 bg-code-block">
       <div
-        className="bg-code-block-header flex items-center border-b border-white/5 px-4 py-1.5"
+        className="flex items-center border-b border-white/5 bg-code-block-header px-4 py-1.5"
         contentEditable={false}
       >
         <div className="flex gap-2">
-          <div className="bg-mac-red h-3 w-3 rounded-full" />
-          <div className="bg-mac-yellow h-3 w-3 rounded-full" />
-          <div className="bg-mac-green h-3 w-3 rounded-full" />
+          <div className="h-3 w-3 rounded-full bg-mac-red" />
+          <div className="h-3 w-3 rounded-full bg-mac-yellow" />
+          <div className="h-3 w-3 rounded-full bg-mac-green" />
         </div>
         <div className="ml-auto">{headerRight}</div>
       </div>
 
-      <pre className="m-0 overflow-x-auto bg-transparent p-4 text-sm leading-relaxed text-gray-400 selection:bg-orange-500/30">
+      <pre className="m-0 overflow-x-auto bg-transparent p-4 text-sm leading-relaxed text-neutral-400 selection:bg-accent/30">
         {children}
       </pre>
     </Wrapper>

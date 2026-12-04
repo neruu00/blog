@@ -23,7 +23,7 @@ export default function PostSeriesList({ series, currentPostId }: PostSeriesList
       title={series.title}
       aside={`${currentIndex + 1} / ${series.posts.length}`}
       defaultOpen
-      className="mb-10"
+      className="mb-block"
     >
       <ol className="space-y-1.5">
         {series.posts.map((post, index) => {
@@ -31,15 +31,15 @@ export default function PostSeriesList({ series, currentPostId }: PostSeriesList
 
           return (
             <li key={post.id} className="flex gap-2 text-sm">
-              <span className="w-5 flex-shrink-0 text-right text-gray-500">{index + 1}.</span>
+              <span className="w-5 flex-shrink-0 text-right text-fg-muted">{index + 1}.</span>
               {isCurrent ? (
-                <span aria-current="page" className="min-w-0 font-medium text-orange-700">
+                <span aria-current="page" className="min-w-0 font-medium text-accent-text">
                   {post.title}
                 </span>
               ) : (
                 <Link
                   href={`/posts/${post.id}`}
-                  className="min-w-0 text-gray-500 transition-colors hover:text-gray-900"
+                  className="min-w-0 text-fg-muted transition-colors hover:text-fg"
                 >
                   {post.title}
                 </Link>

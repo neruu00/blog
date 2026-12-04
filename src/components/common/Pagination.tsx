@@ -33,12 +33,12 @@ export default function Pagination({ currentPage, totalPages, basePath, params }
   const pages = Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
 
   const cell =
-    'relative flex h-9 w-9 items-center justify-center rounded-md border text-sm font-medium transition-colors';
-  const idle = 'border-gray-200 text-gray-500 hover:bg-gray-50';
-  const blocked = 'pointer-events-none border-gray-100 text-gray-400';
+    'relative flex h-9 w-9 items-center justify-center rounded-control border text-sm font-medium transition-colors';
+  const idle = 'border-border text-fg-muted hover:bg-surface-alt';
+  const blocked = 'pointer-events-none border-divider text-fg-subtle';
 
   return (
-    <nav aria-label="페이지 이동" className="mt-12 flex items-center justify-center gap-2">
+    <nav aria-label="페이지 이동" className="mt-block flex items-center justify-center gap-2">
       <Link
         href={getPageLink(currentPage - 1)}
         className={`${cell} ${currentPage > 1 ? idle : blocked}`}
@@ -56,7 +56,7 @@ export default function Pagination({ currentPage, totalPages, basePath, params }
             key={page}
             href={getPageLink(page)}
             aria-current={isCurrent ? 'page' : undefined}
-            className={`${cell} ${isCurrent ? 'border-orange-100 bg-orange-100 text-orange-800' : idle}`}
+            className={`${cell} ${isCurrent ? 'border-accent/30 bg-selected text-selected-text' : idle}`}
           >
             {page}
             <LinkPendingSpinner overlay className="bg-surface" />

@@ -21,15 +21,15 @@ export default function PostCard({ post, titleAs: TitleTag = 'h3' }: PostCardPro
     <article className="group">
       <Link
         href={`/posts/${post.id}`}
-        className="-mx-3 block px-3 py-5 transition-colors duration-200 ease-out hover:bg-orange-50"
+        className="-mx-3 block px-3 py-row transition-colors hover:bg-surface-alt"
       >
-        <TitleTag className="mb-1.5 text-lg font-semibold text-gray-900 transition-colors duration-200 ease-out group-hover:text-orange-500">
+        <TitleTag className="mb-1.5 text-lg font-semibold text-fg transition-colors group-hover:text-accent-text">
           {post.title}
         </TitleTag>
 
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
           <time dateTime={post.createdAt.toISOString()}>{formatDateKo(post.createdAt)}</time>
-          <span aria-hidden="true" className="text-gray-400">
+          <span aria-hidden="true" className="text-fg-subtle">
             ·
           </span>
           <span className="tabular-nums">조회 {post.viewCount}</span>

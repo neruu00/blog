@@ -15,10 +15,10 @@ type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'destructive';
 type ButtonSize = 'sm' | 'md' | 'icon';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-orange-700 text-white hover:bg-orange-800 disabled:bg-gray-300',
-  outline: 'border border-gray-200 bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-50',
+  primary: 'bg-accent text-white hover:bg-accent-hover disabled:bg-surface-disabled',
+  outline: 'border border-border bg-surface text-fg hover:bg-surface-alt disabled:opacity-50',
   ghost:
-    'text-gray-500 hover:bg-gray-100 hover:text-gray-900 aria-pressed:bg-orange-100 aria-pressed:text-orange-600 disabled:opacity-50',
+    'text-fg-muted hover:bg-surface-muted hover:text-fg aria-pressed:bg-selected aria-pressed:text-selected-text disabled:opacity-50',
   destructive: 'bg-red-500 text-white hover:bg-red-600 disabled:opacity-50',
 };
 
@@ -30,7 +30,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 
 function buttonClass(variant: ButtonVariant, size: ButtonSize, className?: string) {
   return cn(
-    'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors',
+    'inline-flex items-center justify-center gap-1.5 rounded-control font-medium transition-colors',
     SIZE_CLASSES[size],
     VARIANT_CLASSES[variant],
     className,

@@ -23,14 +23,14 @@ export default function AdjacentNav({ prev, next, prevLabel, nextLabel }: Adjace
   if (!prev && !next) return null;
 
   return (
-    <nav className="mt-12 grid grid-cols-1 gap-4 border-t border-gray-100 pt-6 md:grid-cols-2">
+    <nav className="mt-block grid grid-cols-1 gap-stack border-t border-divider pt-group md:grid-cols-2">
       {prev ? (
         <Link href={prev.href} className="group flex min-w-0 flex-col gap-1">
-          <span className="flex items-center gap-1 text-xs text-gray-500">
+          <span className="flex items-center gap-1 text-xs text-fg-muted">
             <ChevronLeft className="h-3.5 w-3.5" />
             {prevLabel}
           </span>
-          <span className="truncate text-sm font-medium text-gray-900 transition-colors group-hover:text-orange-500">
+          <span className="truncate text-sm font-medium text-fg transition-colors group-hover:text-accent-text">
             {prev.title}
           </span>
         </Link>
@@ -40,11 +40,11 @@ export default function AdjacentNav({ prev, next, prevLabel, nextLabel }: Adjace
 
       {next ? (
         <Link href={next.href} className="group flex min-w-0 flex-col items-end gap-1">
-          <span className="flex items-center gap-1 text-xs text-gray-500">
+          <span className="flex items-center gap-1 text-xs text-fg-muted">
             {nextLabel}
             <ChevronRight className="h-3.5 w-3.5" />
           </span>
-          <span className="w-full truncate text-right text-sm font-medium text-gray-900 transition-colors group-hover:text-orange-500">
+          <span className="w-full truncate text-right text-sm font-medium text-fg transition-colors group-hover:text-accent-text">
             {next.title}
           </span>
         </Link>

@@ -14,7 +14,7 @@ interface NewsContentProps {
 
 export default function NewsContent({ content }: NewsContentProps) {
   return (
-    <div className="prose prose-orange md:prose-lg max-w-none text-gray-900">
+    <div className="prose max-w-none text-fg prose-slate md:prose-lg">
       <ReactMarkdown
         components={{
           pre: ({ children }) => <>{children}</>,

@@ -116,27 +116,27 @@ export default function SeriesDialog({
 
   return (
     <div className="flex max-h-[80vh] flex-col">
-      <h3 id="modal-title" className="text-xl font-bold text-gray-900">
+      <h3 id="modal-title" className="text-xl font-bold text-fg">
         시리즈
       </h3>
 
       <div className="mt-4 min-h-0 flex-1 space-y-6 overflow-y-auto">
         <section aria-labelledby="series-choice-title">
-          <h4 id="series-choice-title" className="text-sm font-semibold text-gray-900">
+          <h4 id="series-choice-title" className="text-sm font-semibold text-fg">
             이 글의 시리즈
           </h4>
-          <p id="modal-description" className="mt-0.5 text-xs text-gray-500">
+          <p id="modal-description" className="mt-0.5 text-xs text-fg-muted">
             적용한 뒤 글을 저장하면 반영됩니다.
           </p>
 
           <div role="radiogroup" className="mt-3 space-y-1">
-            <label className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-900 hover:bg-gray-50">
+            <label className="flex items-center gap-2 rounded-control px-2 py-1.5 text-sm text-fg hover:bg-surface-alt">
               <input
                 type="radio"
                 name="series-choice"
                 checked={choice.type === 'none'}
                 onChange={() => selectChoice({ type: 'none' })}
-                className="accent-orange-500"
+                className="accent-accent"
               />
               시리즈 없음
             </label>
@@ -144,27 +144,27 @@ export default function SeriesDialog({
             {seriesList.map((series) => (
               <label
                 key={series.id}
-                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-900 hover:bg-gray-50"
+                className="flex items-center gap-2 rounded-control px-2 py-1.5 text-sm text-fg hover:bg-surface-alt"
               >
                 <input
                   type="radio"
                   name="series-choice"
                   checked={choice.type === 'existing' && choice.id === series.id}
                   onChange={() => selectChoice({ type: 'existing', id: series.id })}
-                  className="accent-orange-500"
+                  className="accent-accent"
                 />
                 <span className="min-w-0 flex-1 truncate">{series.title}</span>
-                <span className="flex-shrink-0 text-xs text-gray-500">{series.posts.length}편</span>
+                <span className="flex-shrink-0 text-xs text-fg-muted">{series.posts.length}편</span>
               </label>
             ))}
 
-            <label className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-900 hover:bg-gray-50">
+            <label className="flex items-center gap-2 rounded-control px-2 py-1.5 text-sm text-fg hover:bg-surface-alt">
               <input
                 type="radio"
                 name="series-choice"
                 checked={choice.type === 'new'}
                 onChange={() => selectChoice({ type: 'new' })}
-                className="accent-orange-500"
+                className="accent-accent"
               />
               <input
                 type="text"
@@ -175,19 +175,19 @@ export default function SeriesDialog({
                 onFocus={() => choice.type !== 'new' && selectChoice({ type: 'new' })}
                 onChange={(e) => setNewTitle(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
-                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-gray-400"
+                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-fg-subtle"
               />
             </label>
             {duplicateOfNew && (
-              <p className="px-2 text-xs text-gray-500">
+              <p className="px-2 text-xs text-fg-muted">
                 같은 이름의 시리즈가 있어 그 시리즈에 들어갑니다.
               </p>
             )}
           </div>
 
           {choice.type !== 'none' && (
-            <div className="mt-4 rounded-xl bg-gray-50 p-3">
-              <p className="mb-2 text-xs text-gray-500">
+            <div className="mt-4 rounded-surface bg-surface-alt p-3">
+              <p className="mb-2 text-xs text-fg-muted">
                 {otherPosts.length > 0
                   ? '이 글의 위치 — 끌거나 ↑/↓ 키로 옮깁니다'
                   : '이 시리즈의 첫 글입니다'}
@@ -203,11 +203,11 @@ export default function SeriesDialog({
         </section>
 
         {seriesList.length > 0 && (
-          <section aria-labelledby="series-manage-title" className="border-t border-gray-100 pt-5">
-            <h4 id="series-manage-title" className="text-sm font-semibold text-gray-900">
+          <section aria-labelledby="series-manage-title" className="border-t border-divider pt-5">
+            <h4 id="series-manage-title" className="text-sm font-semibold text-fg">
               시리즈 관리
             </h4>
-            <p className="mt-0.5 text-xs text-gray-500">
+            <p className="mt-0.5 text-xs text-fg-muted">
               이름 변경과 삭제는 누르는 즉시 모든 글에 반영됩니다.
             </p>
             <ul className="mt-3 space-y-1">
@@ -304,7 +304,7 @@ function SeriesManageItem({ series, onRenamed, onDeleted }: SeriesManageItemProp
               setMode('view');
             }
           }}
-          className="min-w-0 flex-1 rounded-md bg-gray-50 px-2 py-1 text-sm text-gray-900 outline-none focus:bg-orange-50"
+          className="min-w-0 flex-1 rounded-control bg-surface-alt px-2 py-1 text-sm text-fg outline-none focus:bg-accent-soft"
         />
         <Button
           size="sm"
@@ -332,8 +332,8 @@ function SeriesManageItem({ series, onRenamed, onDeleted }: SeriesManageItemProp
 
   if (mode === 'confirmDelete') {
     return (
-      <li className="flex items-center gap-2 rounded-lg bg-red-50 px-2 py-1.5">
-        <span className="min-w-0 flex-1 text-sm text-gray-900">
+      <li className="flex items-center gap-2 rounded-control bg-red-50 px-2 py-1.5">
+        <span className="min-w-0 flex-1 text-sm text-fg">
           {series.posts.length}개 글이 시리즈에서 빠집니다. 글은 지워지지 않습니다.
         </span>
         <Button
@@ -360,7 +360,7 @@ function SeriesManageItem({ series, onRenamed, onDeleted }: SeriesManageItemProp
 
   return (
     <li className="flex items-center gap-1 px-2 py-1">
-      <span className="min-w-0 flex-1 truncate text-sm text-gray-900">{series.title}</span>
+      <span className="min-w-0 flex-1 truncate text-sm text-fg">{series.title}</span>
       <Tooltip text="이름 변경">
         <Button
           variant="ghost"

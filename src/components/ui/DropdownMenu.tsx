@@ -44,7 +44,7 @@ function Item({ children, onClick, icon, className = '', closeOnClick = true }: 
       type="button"
       onClick={handleClick}
       className={cn(
-        'flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm text-gray-900 transition-colors hover:bg-orange-50 hover:text-orange-600',
+        'flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm text-fg transition-colors hover:bg-accent-soft hover:text-accent-text',
         className,
       )}
     >
@@ -113,7 +113,7 @@ export default function DropdownMenu({
 
         {isOpen && (
           <div
-            className={`absolute ${alignClass} ${directionClass} z-50 min-w-[180px] overflow-hidden rounded-xl border border-gray-100 bg-white py-1.5 shadow-xl`}
+            className={`absolute ${alignClass} ${directionClass} z-50 min-w-[180px] overflow-hidden rounded-surface border border-divider bg-surface py-1.5 shadow-float`}
           >
             {children}
           </div>

@@ -6,8 +6,8 @@ import Tooltip from '@/components/ui/Tooltip';
 export default function BlogOwnerProfile() {
   return (
     <div className="flex flex-col items-center">
-      <h2 className="text-lg font-bold text-gray-900">neruu00</h2>
-      <p className="mt-1 text-xs text-gray-500">Developer</p>
+      <h2 className="text-lg font-bold text-fg">neruu00</h2>
+      <p className="mt-1 text-xs text-fg-muted">Developer</p>
 
       <div className="mt-5 flex items-center gap-3">
         <Tooltip text="GitHub" position="top">
@@ -17,7 +17,7 @@ export default function BlogOwnerProfile() {
             rel="noreferrer"
             variant="ghost"
             size="icon"
-            className="h-8 w-8 rounded-full text-gray-400"
+            className="h-8 w-8 rounded-full text-fg-subtle"
             aria-label="GitHub"
           >
             <Github className="h-4 w-4" />
@@ -29,7 +29,7 @@ export default function BlogOwnerProfile() {
             href="mailto:dnwogus4260@naver.com"
             variant="ghost"
             size="icon"
-            className="h-8 w-8 rounded-full text-gray-400"
+            className="h-8 w-8 rounded-full text-fg-subtle"
             aria-label="Email"
           >
             <Mail className="h-4 w-4" />

@@ -53,11 +53,11 @@ export default function PostEditor({
   });
 
   return (
-    <main className="px-gutter min-h-screen py-10 pb-24 font-sans">
+    <main className="min-h-screen px-gutter py-block pb-24 font-sans">
       <form onSubmit={handleSubmit}>
         <PostTitleInput mode={mode} seriesOptions={seriesOptions} postId={postId} />
 
-        <div className="mx-auto w-full max-w-4xl space-y-6">
+        <div className="mx-auto w-full max-w-4xl space-y-group">
           <TagInputField tags={tags} onChange={setTags} />
           <TiptapEditor key={editorKey} content={content} onChange={setContent} />
         </div>

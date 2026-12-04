@@ -23,14 +23,14 @@ export default function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <div className="flex flex-col">
-      <h3 id="modal-title" className="text-xl font-bold text-gray-900">
+      <h3 id="modal-title" className="text-xl font-bold text-fg">
         {title}
       </h3>
-      <p id="modal-description" className="mt-2 text-gray-500">
+      <p id="modal-description" className="mt-tight text-fg-muted">
         {message}
       </p>
 
-      <div className="mt-6 flex justify-end gap-3">
+      <div className="mt-group flex justify-end gap-3">
         <Button variant="ghost" size="sm" onClick={onCancel}>
           {cancelText}
         </Button>

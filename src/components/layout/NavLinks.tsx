@@ -17,10 +17,10 @@ export default function NavLinks() {
           <Link
             key={href}
             href={href}
-            className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors duration-200 ${
+            className={`flex items-center gap-3 rounded-control px-4 py-3 text-sm font-medium transition-colors ${
               active
-                ? 'bg-orange-50 text-orange-700'
-                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
+                ? 'bg-accent-soft text-accent-text'
+                : 'text-fg-muted hover:bg-surface-alt hover:text-fg'
             }`}
           >
             <Icon aria-hidden="true" className="h-5 w-5" />
