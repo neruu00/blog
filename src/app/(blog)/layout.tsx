@@ -18,14 +18,14 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
 
       <FloatingActionButton />
 
-      <div className="lg:pl-sidenav min-h-screen">
+      <div className="min-h-screen lg:pl-sidenav">
         {/* 고정된 MobileHeader 높이만큼 내린다 */}
         <div className="pt-header lg:pt-0">
           <div className="pt-page-top" />
 
           {/* 본문 폭은 모든 블로그 페이지가 여기서 공유한다. 페이지에서 따로 max-w를 걸지 않는다 */}
-          <main className="px-gutter pb-16">
-            <div className="max-w-content mx-auto">{children}</div>
+          <main className="px-gutter pb-section">
+            <div className="mx-auto max-w-content">{children}</div>
           </main>
 
           <Footer />

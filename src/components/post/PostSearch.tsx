@@ -27,13 +27,13 @@ const DEBOUNCE_MS = 200;
  * display·overlay까지 전환해야 닫힐 때 최상위 레이어에서 바로 빠지지 않고 애니메이션이 끝까지 보인다.
  */
 const DIALOG_CLASS = cn(
-  'fixed m-0 hidden h-auto max-h-none w-full max-w-none flex-col overflow-hidden border-0 bg-white p-0 text-gray-900 outline-none open:flex',
-  'inset-x-0 top-header bottom-0 rounded-t-2xl',
-  'lg:top-1/5 lg:bottom-auto lg:mx-auto lg:max-h-3/5 lg:max-w-xl lg:rounded-2xl lg:shadow-2xl',
-  'transition-[translate,scale,opacity,display,overlay] transition-discrete duration-300 ease-out motion-reduce:transition-none lg:duration-200',
+  'fixed m-0 hidden h-auto max-h-none w-full max-w-none flex-col overflow-hidden border-0 bg-surface p-0 text-fg outline-none open:flex',
+  'inset-x-0 top-header bottom-0 rounded-t-surface',
+  'lg:top-1/5 lg:bottom-auto lg:mx-auto lg:max-h-3/5 lg:max-w-xl lg:rounded-surface lg:shadow-overlay',
+  'transition-[translate,scale,opacity,display,overlay] transition-discrete duration-slow motion-reduce:transition-none lg:duration-base',
   'translate-y-full open:translate-y-0 starting:open:translate-y-full',
   'lg:translate-y-0 lg:scale-95 lg:opacity-0 lg:open:scale-100 lg:open:opacity-100 lg:starting:open:translate-y-0 lg:starting:open:scale-95 lg:starting:open:opacity-0',
-  'backdrop:bg-black/30 backdrop:opacity-0 backdrop:backdrop-blur-sm backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-300 open:backdrop:opacity-100 starting:open:backdrop:opacity-0',
+  'backdrop:bg-black/30 backdrop:opacity-0 backdrop:backdrop-blur-sm backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-slow open:backdrop:opacity-100 starting:open:backdrop:opacity-0',
 );
 
 /**
@@ -70,7 +70,7 @@ function HighlightedTitle({ title, query }: { title: string; query: string }) {
   return (
     <>
       {title.slice(0, index)}
-      <mark className="bg-transparent text-orange-700">
+      <mark className="bg-transparent text-accent-text">
         {title.slice(index, index + query.length)}
       </mark>
       {title.slice(index + query.length)}
@@ -193,7 +193,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
         <Search aria-hidden="true" className="size-4" />
         검색
         {isMac !== null && (
-          <kbd className="ml-1 hidden rounded bg-gray-50 px-1.5 py-0.5 font-sans text-xs text-gray-500 lg:inline">
+          <kbd className="ml-1 hidden rounded-tag bg-surface-alt px-1.5 py-0.5 font-sans text-xs text-fg-muted lg:inline">
             {isMac ? '⌘K' : 'Ctrl K'}
           </kbd>
         )}
@@ -212,11 +212,11 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
         <div className="flex min-h-0 flex-1 flex-col">
           <div
             aria-hidden="true"
-            className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-gray-200 lg:hidden"
+            className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-border lg:hidden"
           />
 
-          <div className="flex shrink-0 items-center gap-3 border-b border-gray-100 px-4 py-3 lg:px-5 lg:py-4">
-            <Search aria-hidden="true" className="size-5 shrink-0 text-gray-400" />
+          <div className="flex shrink-0 items-center gap-3 border-b border-divider px-4 py-3 lg:px-5 lg:py-4">
+            <Search aria-hidden="true" className="size-5 shrink-0 text-fg-subtle" />
             <input
               ref={inputRef}
               type="text"
@@ -231,7 +231,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
               value={query}
               onChange={(event) => handleChange(event.target.value)}
               onKeyDown={handleKeyDown}
-              className="min-w-0 flex-1 bg-transparent text-lg text-gray-900 outline-none placeholder:text-gray-400"
+              className="min-w-0 flex-1 bg-transparent text-lg text-fg outline-none placeholder:text-fg-subtle"
             />
             {isPending && <Spinner size="sm" label="검색 중" className="shrink-0" />}
             <Button
@@ -246,7 +246,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
 
           <div className="min-h-0 flex-1 overflow-y-auto p-2">
             {!trimmed && (
-              <p className="px-3 py-8 text-center text-sm text-gray-500">
+              <p className="px-3 py-8 text-center text-sm text-fg-muted">
                 글 제목이나 태그로 찾을 수 있습니다.
                 <br />
                 예: 리액트, 이벤트 루프, jwt
@@ -254,11 +254,11 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
             )}
 
             {trimmed && error && (
-              <p className="px-3 py-8 text-center text-sm text-gray-500">{error}</p>
+              <p className="px-3 py-8 text-center text-sm text-fg-muted">{error}</p>
             )}
 
             {trimmed && !error && hasAnswer && items.length === 0 && (
-              <p className="px-3 pt-6 pb-2 text-center text-sm text-gray-500">
+              <p className="px-3 pt-6 pb-2 text-center text-sm text-fg-muted">
                 ‘{trimmed}’와 맞는 글이 없습니다.
               </p>
             )}
@@ -273,12 +273,12 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
                     aria-selected={index === activeIndex}
                     onMouseMove={() => setActiveIndex(index)}
                     onClick={() => navigate(`/posts/${item.id}`)}
-                    className="flex cursor-pointer flex-col gap-1 rounded-lg px-3 py-2.5 transition-colors aria-selected:bg-orange-50"
+                    className="group flex cursor-pointer flex-col gap-1 rounded-control px-3 py-2.5 transition-colors aria-selected:bg-accent-soft"
                   >
-                    <span className="font-medium text-gray-900">
+                    <span className="font-medium text-fg">
                       <HighlightedTitle title={item.title} query={trimmed} />
                     </span>
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted group-aria-selected:text-fg-body">
                       {item.seriesTitle && <TagBadge tag={item.seriesTitle} hash={false} />}
                       <time dateTime={item.createdAt}>{formatDateKo(item.createdAt)}</time>
                       {item.tags.length > 0 && (
@@ -293,7 +293,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
                   aria-selected={activeIndex === items.length}
                   onMouseMove={() => setActiveIndex(items.length)}
                   onClick={() => navigate(`/posts?q=${encodeURIComponent(trimmed)}`)}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-gray-500 transition-colors aria-selected:bg-orange-50 aria-selected:text-gray-900"
+                  className="flex cursor-pointer items-center gap-2 rounded-control px-3 py-2.5 text-sm text-fg-muted transition-colors aria-selected:bg-accent-soft aria-selected:text-fg"
                 >
                   <Search aria-hidden="true" className="size-4 shrink-0" />‘{trimmed}’ 전체 결과
                   보기
@@ -302,7 +302,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
             )}
           </div>
 
-          <div className="hidden shrink-0 items-center gap-4 border-t border-gray-100 px-5 py-2.5 text-xs text-gray-500 lg:flex">
+          <div className="hidden shrink-0 items-center gap-4 border-t border-divider px-5 py-2.5 text-xs text-fg-muted lg:flex">
             <span>↑↓ 이동</span>
             <span>Enter 열기</span>
             <span>Esc 닫기</span>

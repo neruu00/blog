@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body
-        className={`${geistMono.variable} bg-surface min-h-screen font-sans text-gray-900 antialiased`}
+        className={`${geistMono.variable} min-h-screen bg-surface font-sans text-fg antialiased`}
       >
         <AuthProvider>
           {children}

@@ -116,7 +116,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
 
   // 모바일은 구분선을 숨겨 줄 수를 줄인다(375px 기준 두 줄). 표 메뉴(DropdownMenu)가 잘리므로 가로 스크롤로 바꾸지 않는다
   return (
-    <div className="sticky top-0 z-40 flex flex-wrap items-center gap-1 rounded-xl border border-gray-200 bg-white p-2 shadow-sm">
+    <div className="sticky top-0 z-40 flex flex-wrap items-center gap-1 rounded-surface border border-border bg-surface p-2 shadow-raised">
       {/* H1~H3 버튼은 ShiftedHeading에 따라 실제로는 level 2~4를 만든다 */}
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
@@ -139,7 +139,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Heading3 className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-gray-200 md:block" />
+      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBold().run()}
         aria-pressed={editor.isActive('bold')}
@@ -161,7 +161,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Strikethrough className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-gray-200 md:block" />
+      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleSuperscript().run()}
         aria-pressed={editor.isActive('superscript')}
@@ -176,7 +176,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Subscript className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-gray-200 md:block" />
+      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleCodeBlock().run()}
         aria-pressed={editor.isActive('codeBlock')}
@@ -211,7 +211,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Quote className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-gray-200 md:block" />
+      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBulletList().run()}
         aria-pressed={editor.isActive('bulletList')}
@@ -253,7 +253,7 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
   if (isInsideTable) {
     return (
       <div className="w-52">
-        <div className="px-4 py-1.5 text-xs font-semibold text-gray-500">행/열 관리</div>
+        <div className="px-4 py-1.5 text-xs font-semibold text-fg-muted">행/열 관리</div>
         <DropdownMenu.Item
           closeOnClick={false}
           onClick={() => editor.chain().focus().addRowAfter().run()}
@@ -278,7 +278,7 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
         >
           열 삭제
         </DropdownMenu.Item>
-        <div className="my-1 h-px bg-gray-100" />
+        <div className="my-1 h-px bg-surface-muted" />
         <DropdownMenu.Item
           className="text-red-500 hover:bg-red-50 hover:text-red-600"
           onClick={() => editor.chain().focus().deleteTable().run()}
@@ -291,10 +291,10 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
 
   return (
     <div className="w-52">
-      <div className="px-4 py-1.5 text-xs font-semibold text-gray-500">테이블 삽입</div>
+      <div className="px-4 py-1.5 text-xs font-semibold text-fg-muted">테이블 삽입</div>
       <div className="flex items-center gap-2 px-4 pb-2">
         <div className="flex flex-1 flex-col gap-1">
-          <label className="text-xs text-gray-500" htmlFor="table-rows">
+          <label className="text-xs text-fg-muted" htmlFor="table-rows">
             행
           </label>
           <input
@@ -304,11 +304,11 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
             max={20}
             value={rows}
             onChange={(e) => setRows(clamp(parseInt(e.target.value, 10)))}
-            className="w-full rounded border border-gray-200 px-2 py-1 text-sm focus:border-orange-400 focus:outline-none"
+            className="w-full rounded-control border border-border px-2 py-1 text-sm focus:border-accent focus:outline-none"
           />
         </div>
         <div className="flex flex-1 flex-col gap-1">
-          <label className="text-xs text-gray-500" htmlFor="table-cols">
+          <label className="text-xs text-fg-muted" htmlFor="table-cols">
             열
           </label>
           <input
@@ -318,7 +318,7 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
             max={20}
             value={cols}
             onChange={(e) => setCols(clamp(parseInt(e.target.value, 10)))}
-            className="w-full rounded border border-gray-200 px-2 py-1 text-sm focus:border-orange-400 focus:outline-none"
+            className="w-full rounded-control border border-border px-2 py-1 text-sm focus:border-accent focus:outline-none"
           />
         </div>
       </div>

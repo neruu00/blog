@@ -32,15 +32,15 @@ export default function ImageComponent({ node }: NodeViewProps) {
 
   return (
     <NodeViewWrapper className="relative my-4 flex justify-center">
-      <div className="relative w-full overflow-hidden rounded-lg border border-gray-100">
+      <div className="relative w-full overflow-hidden rounded-surface border border-divider">
         {(uploading || !isLoaded) && (
-          <div className="flex h-[300px] w-full items-center justify-center bg-gray-50">
+          <div className="flex h-[300px] w-full items-center justify-center bg-surface-alt">
             <Skeleton className="h-full w-full" />
             {uploading && (
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="flex flex-col items-center gap-2">
                   <Spinner label="이미지 업로드 중" />
-                  <span className="text-sm font-medium text-gray-500">이미지 업로드 중...</span>
+                  <span className="text-sm font-medium text-fg-muted">이미지 업로드 중...</span>
                 </div>
               </div>
             )}
@@ -56,7 +56,7 @@ export default function ImageComponent({ node }: NodeViewProps) {
             alt={alt || ''}
             onLoad={() => setIsLoaded(true)}
             className={cn(
-              'h-auto w-full transition-opacity duration-500',
+              'h-auto w-full transition-opacity duration-slow',
               !isLoaded || uploading ? 'h-0 opacity-0' : 'opacity-100',
             )}
           />

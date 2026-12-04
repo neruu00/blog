@@ -28,14 +28,14 @@ export default function NewsCard({ news, titleAs: TitleTag = 'h3' }: NewsCardPro
           <TagBadge tag={sourceLabel} hash={false} />
         </span>
 
-        <TitleTag className="order-1 line-clamp-2 basis-full text-sm font-medium text-gray-900 transition-colors group-hover:text-orange-500 md:order-none md:line-clamp-1 md:min-w-0 md:flex-1 md:basis-auto">
+        <TitleTag className="order-1 line-clamp-2 basis-full text-sm font-medium text-fg transition-colors group-hover:text-accent-text md:order-none md:line-clamp-1 md:min-w-0 md:flex-1 md:basis-auto">
           {news.title}
         </TitleTag>
 
         {/* 날짜는 상대 시간("3시간 전")으로 표시한다 */}
         <time
           dateTime={news.publishedAt.toISOString()}
-          className="order-3 shrink-0 text-xs text-gray-500 md:order-none"
+          className="order-3 shrink-0 text-xs text-fg-muted md:order-none"
         >
           {formatRelativeTime(news.publishedAt)}
         </time>

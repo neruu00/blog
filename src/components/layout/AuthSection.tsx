@@ -20,7 +20,7 @@ export default function AuthSection() {
 
   // 대부분은 비로그인 방문자라 로그인 아이콘 크기만큼만 자리를 잡는다
   if (status === 'loading') {
-    return <Skeleton className="size-9 rounded-lg" />;
+    return <Skeleton className="size-9 rounded-control" />;
   }
 
   return session ? <ProfileButton session={session} /> : <LoginButton />;

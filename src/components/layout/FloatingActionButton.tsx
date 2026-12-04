@@ -16,11 +16,11 @@ export default function FloatingActionButton() {
   if (!session?.user?.isAdmin) return null;
 
   return (
-    <div className="right-float bottom-float fixed z-30">
+    <div className="fixed right-float bottom-float z-30">
       <Tooltip text="글쓰기" position="left">
         <Link
           href="/write"
-          className="group size-fab flex items-center justify-center rounded-full bg-orange-500 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-xl"
+          className="group flex size-fab items-center justify-center rounded-full bg-accent text-white shadow-float transition-all duration-slow hover:-translate-y-1 hover:bg-accent-hover hover:shadow-overlay"
           aria-label="글쓰기"
         >
           <PenSquare className="h-6 w-6 transition-transform group-hover:scale-110" />

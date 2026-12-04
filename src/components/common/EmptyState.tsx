@@ -11,8 +11,8 @@ interface EmptyStateProps {
 
 export default function EmptyState({ message, children }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-gray-200 py-16 text-center">
-      <p className="text-gray-500">{message}</p>
+    <div className="flex flex-col items-center justify-center gap-tight rounded-surface border border-dashed border-border py-section text-center">
+      <p className="text-fg-muted">{message}</p>
       {children}
     </div>
   );

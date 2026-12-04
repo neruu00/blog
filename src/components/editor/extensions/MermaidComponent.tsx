@@ -66,16 +66,16 @@ export default function MermaidComponent(props: NodeViewProps) {
   return (
     <NodeViewWrapper
       onClick={handleBlockClick}
-      className={`my-6 overflow-hidden rounded-xl bg-white ${
-        isEditable ? 'cursor-text border border-gray-200 shadow-sm' : ''
+      className={`my-6 overflow-hidden rounded-surface bg-surface ${
+        isEditable ? 'cursor-text border border-border shadow-raised' : ''
       }`}
     >
       {isEditable && (
         <div
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-gray-50 px-4 py-1.5"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-alt px-4 py-1.5"
           contentEditable={false}
         >
-          <div className="flex items-center gap-2 text-sm font-semibold text-gray-500 select-none">
+          <div className="flex items-center gap-2 text-sm font-semibold text-fg-muted select-none">
             Diagram
             <Tooltip text="사용법 보기" position="right">
               <a
@@ -83,7 +83,7 @@ export default function MermaidComponent(props: NodeViewProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Mermaid 사용법 보기"
-                className="flex items-center gap-1 rounded text-xs font-medium transition-colors hover:text-orange-600"
+                className="flex items-center gap-1 rounded-tag text-xs font-medium transition-colors hover:text-accent-text"
               >
                 Mermaid <ExternalLink className="h-3 w-3" />
               </a>
@@ -116,7 +116,7 @@ export default function MermaidComponent(props: NodeViewProps) {
       {isEditable && isEditMode ? (
         <textarea
           ref={textareaRef}
-          className="block field-sizing-content min-h-[150px] w-full resize-none bg-white p-4 font-mono text-sm leading-relaxed text-gray-900 outline-none placeholder:text-gray-400"
+          className="block field-sizing-content min-h-[150px] w-full resize-none bg-surface p-4 font-mono text-sm leading-relaxed text-fg outline-none placeholder:text-fg-subtle"
           value={code}
           onChange={(e) => updateAttributes({ code: e.target.value })}
           onFocus={handleTextareaFocus}

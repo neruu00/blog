@@ -98,7 +98,7 @@ export default function PostContent({ content, toc }: PostContentProps) {
         ),
 
         image: ({ node }) => (
-          <figure className="my-6 overflow-hidden rounded-lg border border-gray-100">
+          <figure className="my-6 overflow-hidden rounded-surface border border-divider">
             {/* 업로드 이미지의 원본 크기를 저장하지 않아 next/image(width/height 필수)를 쓸 수 없다 */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -140,5 +140,5 @@ export default function PostContent({ content, toc }: PostContentProps) {
     },
   });
 
-  return <div className="prose prose-orange max-w-none">{body}</div>;
+  return <div className="prose max-w-none prose-slate">{body}</div>;
 }

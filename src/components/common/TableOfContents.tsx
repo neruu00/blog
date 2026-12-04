@@ -20,7 +20,7 @@ export default function TableOfContents({ items, variant = 'sidebar' }: TableOfC
   if (items.length === 0) return null;
 
   const list = (
-    <ul className="space-y-2 border-l-2 border-gray-100 pl-4 text-sm text-gray-500">
+    <ul className="space-y-2 border-l-2 border-divider pl-4 text-sm text-fg-muted">
       {items.map((item, index) => (
         <li
           key={`${item.id}-${index}`}
@@ -38,8 +38,8 @@ export default function TableOfContents({ items, variant = 'sidebar' }: TableOfC
                 window.history.pushState(null, '', `#${item.id}`);
               }
             }}
-            className={`transition-colors hover:text-orange-500 ${
-              activeId === item.id ? 'font-medium text-orange-700' : ''
+            className={`transition-colors hover:text-accent-text ${
+              activeId === item.id ? 'font-medium text-accent-text' : ''
             }`}
           >
             {item.text}
@@ -51,7 +51,7 @@ export default function TableOfContents({ items, variant = 'sidebar' }: TableOfC
 
   if (variant === 'collapsible') {
     return (
-      <CollapsiblePanel icon={<ListTree />} title="목차" className="mb-10">
+      <CollapsiblePanel icon={<ListTree />} title="목차" className="mb-block">
         {list}
       </CollapsiblePanel>
     );
@@ -60,7 +60,7 @@ export default function TableOfContents({ items, variant = 'sidebar' }: TableOfC
   // 표시 여부(hidden 2xl:block)와 위치는 부모(page.tsx)가 결정한다. 본문 밖 여백에 들어가도록 w-56을 넘기지 않는다
   return (
     <div className="sticky top-24 w-56 shrink-0">
-      <h3 className="mb-4 text-sm font-semibold text-gray-900">목차</h3>
+      <h3 className="mb-stack text-sm font-semibold text-fg">목차</h3>
       {list}
     </div>
   );

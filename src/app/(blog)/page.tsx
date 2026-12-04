@@ -49,18 +49,18 @@ export default async function HomePage() {
       {/* 화면에 제목을 두지 않고 문서 아웃라인용 h1만 둔다 */}
       <h1 className="sr-only">neruu00.log</h1>
 
-      <section className="mb-16">
+      <section className="mb-section">
         <SectionHeader title="최신 기술 뉴스" href="/news" />
 
         {newsList.length > 0 ? (
-          <div className="flex flex-col divide-y divide-gray-100">
+          <div className="flex flex-col divide-y divide-divider">
             {newsList.map((news) => (
               <NewsCard key={news.id} news={news} />
             ))}
           </div>
         ) : (
           <EmptyState message="뉴스가 아직 수집되지 않았습니다.">
-            <p className="text-sm text-gray-500">새 뉴스가 수집되면 자동으로 표시됩니다.</p>
+            <p className="text-sm text-fg-muted">새 뉴스가 수집되면 자동으로 표시됩니다.</p>
           </EmptyState>
         )}
       </section>
@@ -69,7 +69,7 @@ export default async function HomePage() {
         <SectionHeader title="최신 글" href="/posts" />
 
         {formattedPosts.length > 0 ? (
-          <div className="flex flex-col divide-y divide-gray-100">
+          <div className="flex flex-col divide-y divide-divider">
             {formattedPosts.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}

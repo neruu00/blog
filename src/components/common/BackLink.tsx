@@ -15,7 +15,7 @@ export default function BackLink({ href, children }: BackLinkProps) {
   return (
     <Link
       href={href}
-      className="mb-8 flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-orange-500"
+      className="mb-group flex items-center gap-1.5 text-sm text-fg-muted transition-colors hover:text-accent-text"
     >
       <ArrowLeft className="h-4 w-4" />
       {children}

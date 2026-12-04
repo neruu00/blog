@@ -87,7 +87,7 @@ export default function MermaidDiagram({ code }: MermaidDiagramProps) {
       className="flex min-h-[150px] w-full items-center justify-center overflow-x-auto"
     >
       {error ? (
-        <div className="w-full rounded-lg bg-red-50 p-4 font-mono text-sm whitespace-pre-wrap text-red-500">
+        <div className="w-full rounded-surface bg-red-50 p-4 font-mono text-sm whitespace-pre-wrap text-red-500">
           {error}
         </div>
       ) : svg === null ? (

@@ -16,7 +16,7 @@ export default function LoginButton() {
       variant="ghost"
       size="icon"
       aria-label="관리자 로그인"
-      className="text-gray-400"
+      className="text-fg-subtle"
       onClick={() => signIn('google')}
     >
       <LogIn className="h-4 w-4" />

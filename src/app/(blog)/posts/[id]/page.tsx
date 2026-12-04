@@ -126,9 +126,9 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
       <div className="relative">
         <ViewCounter postId={post.id} />
         <article className="min-w-0">
-          <header className="mb-10">
-            <h1 className="page-title mb-4">{post.title}</h1>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500 md:gap-x-4">
+          <header className="mb-block">
+            <h1 className="mb-stack page-title">{post.title}</h1>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted md:gap-x-4">
               <time dateTime={post.created_at ? new Date(post.created_at).toISOString() : ''}>
                 {formatDateKo(post.created_at)}
               </time>
@@ -138,7 +138,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
               <span>조회수 {post.view_count || 0}</span>
             </div>
             {post.tags && post.tags.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-group flex flex-wrap gap-2">
                 {post.tags.map((tag: string) => (
                   <TagBadge key={tag} tag={tag} />
                 ))}
@@ -151,7 +151,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
           </div>
           <PostContent content={post.content as JSONContent} toc={tocItems} />
 
-          <div className="mt-16 flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 pt-6">
+          <div className="mt-section flex flex-wrap items-center justify-end gap-3 border-t border-divider pt-group">
             <PostExportButtons title={post.title} content={post.content as JSONContent} />
             <PostAdminActions postId={post.id} />
           </div>

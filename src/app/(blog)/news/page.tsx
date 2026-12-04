@@ -83,7 +83,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
         description="프론트엔드 최신 소식과 한국어 요약을 제공합니다."
       />
 
-      <FilterChipGroup label="뉴스 소스 필터" className="mb-8">
+      <FilterChipGroup label="뉴스 소스 필터" className="mb-group">
         <FilterChip href="/news" active={!activeSource}>
           전체
         </FilterChip>
@@ -96,7 +96,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
 
       <section>
         {newsList.length > 0 ? (
-          <div className="flex flex-col divide-y divide-gray-100">
+          <div className="flex flex-col divide-y divide-divider">
             {newsList.map((news) => (
               <NewsCard key={news.id} news={news} titleAs="h2" />
             ))}

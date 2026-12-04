@@ -42,9 +42,9 @@ export default function MobileHeader() {
 
   return (
     <>
-      <header className="h-header px-gutter fixed top-0 left-0 z-50 flex w-full items-center justify-between border-b border-gray-100 bg-white/80 backdrop-blur-md lg:hidden">
-        <Link href="/" className="text-lg font-bold text-gray-900">
-          neruu00<span className="text-orange-700">.log</span>
+      <header className="fixed top-0 left-0 z-50 flex h-header w-full items-center justify-between border-b border-divider bg-surface/80 px-gutter backdrop-blur-md lg:hidden">
+        <Link href="/" className="text-lg font-bold text-fg">
+          neruu00<span className="text-accent-text">.log</span>
         </Link>
         <Button
           variant="ghost"
@@ -65,8 +65,8 @@ export default function MobileHeader() {
 
       <div
         inert={!isOpen}
-        className={`w-drawer fixed top-0 right-0 z-50 flex h-dvh flex-col bg-white transition-transform duration-300 ease-out lg:hidden ${
-          isOpen ? 'translate-x-0 shadow-xl' : 'translate-x-full'
+        className={`fixed top-0 right-0 z-50 flex h-dvh w-drawer flex-col bg-surface transition-transform duration-slow lg:hidden ${
+          isOpen ? 'translate-x-0 shadow-overlay' : 'translate-x-full'
         }`}
       >
         <div className="flex items-center justify-end px-4 pt-4">
@@ -79,13 +79,13 @@ export default function MobileHeader() {
           <BlogOwnerProfile />
         </div>
 
-        <div className="mx-6 border-t border-gray-100" />
+        <div className="mx-6 border-t border-divider" />
 
         <nav className="flex flex-1 flex-col gap-1 px-4 pt-4">
           <NavLinks />
         </nav>
 
-        <div className="flex flex-col gap-1 border-t border-gray-100 pt-2 pb-2">
+        <div className="flex flex-col gap-1 border-t border-divider pt-2 pb-2">
           <div className="px-2">
             <AuthSection />
           </div>

@@ -40,7 +40,7 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
     ],
     editorProps: {
       attributes: {
-        class: 'prose prose-orange max-w-none w-full min-h-[500px] p-4 md:p-6 outline-none',
+        class: 'prose prose-slate max-w-none w-full min-h-[500px] p-4 md:p-6 outline-none',
       },
     },
     onUpdate: ({ editor }) => {
@@ -57,7 +57,7 @@ export default function TiptapEditor({ content, onChange }: TiptapEditorProps) {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-2">
       <Toolbar editor={editor} />
-      <div className="flex-1 cursor-text overflow-hidden rounded-xl border border-gray-100 bg-white transition-all duration-200 focus-within:border-orange-500/50 focus-within:ring-2 focus-within:ring-orange-500/20">
+      <div className="flex-1 cursor-text overflow-hidden rounded-surface border border-divider bg-surface transition-all focus-within:border-accent/50 focus-within:ring-2 focus-within:ring-ring/20">
         <EditorContent editor={editor} />
       </div>
     </div>

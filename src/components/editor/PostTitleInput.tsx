@@ -15,9 +15,9 @@ export default function PostTitleInput({ mode, seriesOptions, postId }: PostTitl
   const setTitle = useEditorStore((state) => state.setTitle);
 
   return (
-    <div className="mx-auto mb-8 flex w-full max-w-4xl items-center justify-between">
-      <div className="flex-1 space-y-[8px]">
-        <label className="text-xs font-bold tracking-widest text-orange-700 uppercase">
+    <div className="mx-auto mb-block flex w-full max-w-4xl items-center justify-between">
+      <div className="flex-1 space-y-tight">
+        <label className="text-xs font-bold tracking-widest text-accent-text uppercase">
           {mode === 'create' ? 'NEW POST' : 'EDIT POST'}
         </label>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -31,7 +31,7 @@ export default function PostTitleInput({ mode, seriesOptions, postId }: PostTitl
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.preventDefault();
             }}
-            className="page-title block min-w-0 flex-1 basis-64 border-none bg-transparent outline-none placeholder:text-gray-400"
+            className="block min-w-0 flex-1 basis-64 border-none bg-transparent page-title outline-none placeholder:text-fg-subtle"
           />
         </div>
       </div>

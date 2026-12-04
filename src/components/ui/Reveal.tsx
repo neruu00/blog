@@ -39,7 +39,7 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
       data-reveal
       style={shown && delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn(
-        'motion-safe:transition-all motion-safe:duration-500 motion-safe:ease-out',
+        'motion-safe:transition-all motion-safe:duration-slow motion-safe:ease-standard',
         // motion-reduce에서는 아래 두 클래스가 무시되도록 motion-safe로 감싼다
         shown ? 'opacity-100' : 'motion-safe:translate-y-3 motion-safe:opacity-0',
         className,

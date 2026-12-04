@@ -121,10 +121,10 @@ export async function createPost(formData: FormData) {
 | `AdjacentNav` | `common/` | 상세 페이지 하단의 이전/다음 항목 링크. 모바일은 한 열, `md` 이상은 두 열 |
 | `TableOfContents` | `common/` | 게시글 상세 목차. `variant="sidebar"`는 본문 오른쪽 여백에 고정(2xl 이상), `"collapsible"`은 본문 위 접이식 패널(2xl 미만). 헤딩 id 배열을 받아 현재 위치를 강조한다 |
 | `CollapsiblePanel` | `common/` | 회색 배경의 접이식 패널(`<details>`, JS 없음) — 아이콘·제목·보조 표기. 시리즈 목록과 모바일 목차가 쓴다 |
-| `Pagination` | `common/` | 페이지네이션. 현재 페이지는 `bg-orange-100 text-orange-800` |
+| `Pagination` | `common/` | 페이지네이션. 현재 페이지는 `bg-selected text-selected-text` |
 | `ConfirmDialog` | `common/` | 확인/취소 다이얼로그 (Modal 스토어와 조합) |
 | `Button` | `ui/` | **모든 버튼의 단일 출처** — variant: primary/outline/ghost/destructive, size: sm/md/icon. `href`를 주면 `next/link`로 렌더. 토글은 `aria-pressed` |
-| `FilterChip` | `ui/` | 필터 탭 알약 (활성 = `bg-orange-100 text-orange-800`, 비활성 = `bg-gray-50 text-gray-500`, 테두리 없음) |
+| `FilterChip` | `ui/` | 필터 탭 알약 (활성 = `bg-selected text-selected-text`, 비활성 = `bg-surface-alt text-fg-muted`, 테두리 없음) |
 | `FilterChipGroup` | `ui/` | `FilterChip`을 감싸는 줄. 모바일은 한 줄 가로 스크롤, `md` 이상은 줄바꿈 |
 | `TagBadge` | `ui/` | 전역 공용 뱃지 — 게시글 태그(`#` 자동), 뉴스 소스 라벨·검색 미리 보기의 시리즈 이름(`hash={false}`)이 공유. 스타일은 하나 |
 | `DropdownMenu` | `ui/` | 드롭다운 (ESC/외부클릭 닫기). `trigger`는 render prop — 받은 props를 실제 버튼에 펼친다 |
@@ -207,32 +207,33 @@ type ActionResult<T = void> =
 
 ### 색
 
-- Tailwind **기본 팔레트를 우선** 사용한다. 포인트 컬러는 `orange-500`
-- **주황을 글자색으로 쓸 때는 `orange-700`이다.** `orange-500`은 흰 배경에서 2.9:1, `orange-600`은 3.6:1로 본문 크기 글자의 기준(4.5:1)에 못 미친다. 흰 글자를 올리는 주황 배경도 `orange-700` 이상을 쓴다(`Button` primary). `orange-500`은 아이콘·포커스 링·hover 같은 글자가 아닌 곳에 쓴다
-- 기본 팔레트에 없거나 시맨틱 이름이 필요할 때만 `globals.css`의 `@theme inline`에 토큰을 추가한다 (`surface`, `code-bg` 등)
-- **임의 hex를 새로 쓰지 않는다** (`bg-[#eee]`). 필요한 색이 팔레트에 없다면 정말 필요한지부터 의심하고, 필요하면 `@theme`에 토큰으로 추가한다 (Mac 코드블록 색·에디터 푸터 그림자는 이미 토큰이다: `code-block*`, `mac-*`, `shadow-editor-footer`)
+- **컴포넌트에서는 `globals.css`의 시맨틱 색상 토큰만 쓴다.** `blue-*`·`slate-*`·`gray-*` 같은 팔레트 이름을 클래스에 직접 쓰지 않는다. 강조색을 바꿀 때는 토큰 값만 수정한다. 토큰 목록과 값은 `docs/design-system.md`의 컬러 절에 있다
+- 강조색은 `accent`(blue-600)다. 흰색 글자가 올라가는 배경에는 `bg-accent`, 링크·강조 글자에는 `text-accent-text`, 옅은 배경에는 `bg-accent-soft`를 쓴다
+- **선택 상태**(활성 필터 칩, 현재 페이지, 눌린 토글)에는 `bg-selected text-selected-text`를 쓴다. `selected` 배경 위의 `accent-text`는 명암비가 4.2:1이라 기준에 미치지 못한다
+- 키보드 포커스와 입력칸 포커스 테두리에는 `ring` 토큰을 쓴다
+- 에러·성공 같은 상태 색상(`red-*`, `green-*`)과 어두운 코드 블록(`code-block*`, `mac-*`, `neutral-*`)은 토큰 체계에 포함하지 않는다
+- 새 색상이 필요하면 팔레트 이름을 쓰지 말고 `@theme inline`에 시맨틱 토큰으로 추가한다. **임의의 hex 값을 새로 쓰지 않는다** (`bg-[#eee]`)
 
 ### 텍스트 계층
 
-3단만 쓴다. 임의의 gray를 끌어다 쓰지 않는다.
-
 | 계층 | 클래스 | 용도 |
 |---|---|---|
-| primary | `text-gray-900` | 제목, 본문 |
-| secondary | `text-gray-500` | 날짜, 메타 정보 |
-| muted | `text-gray-400` | 비활성, placeholder, 장식용 아이콘·구분점 |
+| primary | `text-fg` | 제목, 본문 |
+| secondary | `text-fg-muted` | 날짜, 메타 정보, 힌트, 저작권 문구 |
+| subtle | `text-fg-subtle` | placeholder, 장식용 아이콘·구분점 |
 
-`gray-400`은 흰 배경에서 대비가 2.6:1이라 **읽어야 하는 글자에는 쓰지 않는다.** 작은 힌트·카운터·저작권 문구도 `gray-500`이다. 회색 배경 위의 `gray-500`은 `gray-50`까지만 기준을 넘는다(`gray-100` 위는 4.39:1).
+`fg-subtle`은 흰색 배경에서 명암비가 2.6:1이므로 **읽어야 하는 글자에는 쓰지 않는다.** `fg-muted`는 흰색 배경과 `surface-alt` 위에서만 기준(4.5:1)을 충족한다. `surface-muted`나 `accent-soft`처럼 색상이 있는 배경 위의 보조 글자에는 `text-fg-body`를 쓴다.
 
-> 예외: 읽기 화면 본문(`.prose`)은 typography의 `--tw-prose-body` = **gray-700**이다. 장문 가독성용 값이라 3단 체계와 별개로 두며, 감싸는 div에 `text-gray-900`을 걸어도 본문에는 닿지 않는다.
+> 예외: 읽기 화면의 본문(`.prose`)에는 `prose-slate`의 `--tw-prose-body` = **slate-700**(`fg-body`와 같은 값)이 적용된다. 감싸는 div에 `text-fg`를 적용해도 본문에는 반영되지 않는다.
 
 ### 플랫 & 미니멀
 
-선을 최소화하고 **배경색 차이로 구역을 나눈다.** 짙은 테두리와 강한 그림자를 기본값으로 두지 않는다.
+선을 최소화하고 **배경색 차이로 영역을 구분한다.** 진한 테두리와 강한 그림자를 기본값으로 쓰지 않는다.
 
-- Badge·Callout류는 테두리 없이 부드러운 배경만 쓴다 (`TagBadge`: `bg-orange-50 text-orange-700` — orange-600은 12px 텍스트 AA 대비 미달)
-- 구분선은 `border-gray-100`, 카드 경계는 `border-gray-200`
-- 그림자는 **실제로 떠 있는 요소**(모달, 드롭다운, FAB)에만. 평면 카드에는 쓰지 않는다
+- Badge·Callout류는 테두리 없이 옅은 배경만 쓴다 (`TagBadge`: `bg-accent-soft text-accent-text`)
+- 구분선에는 `border-divider`, 카드·입력칸 경계에는 `border-border`를 쓴다
+- 모서리는 세 단계만 쓴다: `rounded-tag`(뱃지·인라인 코드) / `rounded-control`(버튼·입력칸·메뉴 항목) / `rounded-surface`(패널·카드·드롭다운·모달). 알약 모양·원형에는 `rounded-full`을 쓴다
+- 그림자는 **실제로 떠 있는 요소**에만 쓴다: `shadow-raised`(sticky 툴바) / `shadow-float`(드롭다운·토스트·FAB) / `shadow-overlay`(모달·검색·드로어). 평면 카드에는 쓰지 않는다
 
 ### 반응형
 
@@ -246,6 +247,7 @@ type ActionResult<T = void> =
 
 - 모바일 화면을 기준으로 작성하고 `md:`·`lg:`를 사용해 넓은 화면에 맞춘다
 - **레이아웃 치수는 `globals.css`의 레이아웃 토큰만 사용한다.** 헤더 높이, 사이드 네비 폭, 본문 좌우 여백 같은 값을 `h-14`, `px-6`처럼 숫자로 직접 쓰지 않는다. 구간마다 달라지는 값(`gutter`, `page-top`, `float`)은 토큰 안에서 바뀌므로 `md:px-8` 같은 분기도 쓰지 않는다. 토큰 목록은 `docs/design-system.md`의 레이아웃 절에 있다
+- **요소 사이의 세로 간격에는 관계에 맞는 spacing 토큰을 쓴다.** 관계가 멀수록 큰 토큰을 쓴다: `section`(페이지 내 섹션 사이) > `block`(페이지 헤더와 본문, 글 헤더와 본문) > `group`(섹션 제목과 목록, 구분선 아래) > `stack`(제목과 그 아래 메타·뱃지) > `tight`(제목과 한 줄 설명). 배경이 있는 영역의 안쪽 여백에는 `panel`, 목록 행의 위아래 여백에는 `row`를 쓴다. 버튼 안쪽이나 아이콘과 글자 사이처럼 컴포넌트 내부 간격에만 Tailwind 숫자(`gap-2`, `px-3`)를 쓴다
 - 페이지 제목 h1에는 `page-title` 유틸리티를 쓴다
 - flex 행 안에서 줄어들어야 하는 본문 항목에는 `min-w-0`을 붙인다. 없으면 코드블록의 긴 줄이 모바일에서 페이지 전체를 가로로 밀어낸다
 
@@ -257,14 +259,14 @@ type ActionResult<T = void> =
 - **`italic`을 쓰지 않는다.** Pretendard에 이탤릭이 없어 합성 oblique가 나오고 한글에서 뭉개진다
 - 아이콘은 **`lucide-react`만** 쓴다. 다른 아이콘 라이브러리를 추가하지 않는다
 - 버튼 커서는 `globals.css`가 전역으로 정한다 (`button:not(:disabled)`·`select:not(:disabled)`·`summary` → pointer, `:disabled` → not-allowed). 컴포넌트마다 `cursor-pointer`를 다시 붙이지 않는다
-- 기본 트랜지션은 `transition-colors`. 복잡한 애니메이션만 `globals.css`에 `@keyframes`로
+- 기본 트랜지션은 `transition-colors`를 사용한다. duration·easing을 별도로 지정하지 않으면 `--duration-base`(200ms)와 `ease-standard`가 적용된다. 길이를 조정해야 할 때는 `duration-fast`(눌림 같은 짧은 피드백)·`duration-slow`(패널 열림, 위치 이동)만 사용하고 `duration-300` 같은 숫자 값은 사용하지 않는다. 복잡한 애니메이션만 `globals.css`에 `@keyframes`로 정의한다
 
 ### 예외: `/portfolio`의 Windows 95 테마
 
 `(portfolio)` 라우트 그룹에만 Windows 95 탐색기 스타일을 적용한다. 이 화면에서는 위 규칙 중 일부를 다르게 적용한다. 블로그의 다른 화면에는 이 스타일을 적용하지 않는다.
 
 - **입체 테두리와 그림자를 쓴다.** 플랫 규칙 대신 `globals.css`의 `win-raised`·`win-sunken`·`win-pressed` 유틸리티를 쓴다. 색상은 `win-*` 토큰만 쓴다
-- **브랜드 주황색을 유지한다.** 바탕화면·제목줄·선택 표시에는 `win-desktop`·`win-title`(orange 계열)을 쓴다
+- **주황색을 유지한다(블로그 강조색 `accent`와 별개다).** 바탕화면·제목줄·선택 표시에는 `win-desktop`·`win-title`(orange 계열)을 쓴다
 - **버튼은 `Win95Button`을 쓴다.** 이 화면에서는 `ui/Button` 대신 쓰고, 다른 화면에서는 쓰지 않는다
 - **폴더·문서 아이콘은 `Win95Icons`의 SVG를 쓴다.** 나머지 아이콘은 기존대로 `lucide-react`를 쓴다
 - **글꼴은 Galmuri11 12px로 통일한다.** 사용자가 작업 표시줄에서 창 본문을 확대할 수는 있지만(100·125·150·200%), 기본 크기는 12px로 유지한다. 확대는 `font-size` 대신 본문 래퍼의 CSS `zoom`으로 처리해 글자와 도표, 이미지를 같은 비율로 키운다. 글꼴은 창 테두리부터 프로젝트 문서 본문까지 모두 적용한다. Galmuri는 `(portfolio)/layout.tsx`에서만 불러오고, mermaid 도표에도 `DiagramFigure`의 테마 지시문으로 같은 글꼴을 적용한다

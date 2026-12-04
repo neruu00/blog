@@ -90,7 +90,7 @@ export default async function PostsPage({
         {searchQuery && (
           <Link
             href="/posts"
-            className="mt-2 inline-block text-sm font-medium text-orange-700 hover:underline"
+            className="mt-tight inline-block text-sm font-medium text-accent-text hover:underline"
           >
             검색 지우고 전체 글 보기
           </Link>

@@ -19,7 +19,9 @@ export default function FilterChip({ href, active, children }: FilterChipProps) 
       href={href}
       aria-current={active ? 'page' : undefined}
       className={`relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
-        active ? 'bg-orange-100 text-orange-800' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
+        active
+          ? 'bg-selected text-selected-text'
+          : 'bg-surface-alt text-fg-muted hover:bg-surface-muted'
       }`}
     >
       {children}
