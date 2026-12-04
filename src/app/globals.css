@@ -181,6 +181,19 @@
   }
 }
 
+/* 본문 밖 텍스트 링크. 밑줄 자리를 미리 잡아 두고 hover 때 밑줄 색만 바꿔, 밑줄이 툭 나타나지 않고 서서히 드러나게 한다 */
+@utility link-text {
+  color: var(--color-accent-text);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--duration-base) var(--ease-standard);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
 /* 버튼 커서는 여기서만 정한다. 컴포넌트에 cursor-pointer를 붙이지 않는다. */
 button:not(:disabled),
 select:not(:disabled),
@@ -441,6 +454,31 @@ body {
 
 .animate-fade-in {
   animation: fade-in var(--duration-base) var(--ease-standard);
+}
+
+/* 게시글 읽기 진행 막대. 애니메이션을 문서 스크롤 위치에 묶어 JS 없이 그린다(scroll-driven animation).
+   스스로 움직이지 않고 사용자의 스크롤을 그대로 따르므로 모션 최소화 설정에서도 끄지 않는다.
+   지원하지 않는 브라우저에서는 막대를 숨긴다 */
+@keyframes reading-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    transform-origin: left;
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root block);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

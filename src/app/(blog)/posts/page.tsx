@@ -88,10 +88,7 @@ export default async function PostsPage({
         description={`총 ${totalPosts}개의 글`}
       >
         {searchQuery && (
-          <Link
-            href="/posts"
-            className="mt-tight inline-block text-sm font-medium text-accent-text hover:underline"
-          >
+          <Link href="/posts" className="mt-tight inline-block text-sm font-medium link-text">
             검색 지우고 전체 글 보기
           </Link>
         )}

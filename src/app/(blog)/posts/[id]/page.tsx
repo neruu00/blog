@@ -14,6 +14,7 @@ import PostAdminActions from '@/components/post/PostAdminActions';
 import PostContent from '@/components/post/PostContent';
 import PostExportButtons from '@/components/post/PostExportButtons';
 import PostSeriesList from '@/components/post/PostSeriesList';
+import ReadingProgress from '@/components/post/ReadingProgress';
 import ViewCounter from '@/components/post/ViewCounter';
 import TagBadge from '@/components/ui/TagBadge';
 import { getPostSeries } from '@/lib/series';
@@ -120,6 +121,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <>
+      <ReadingProgress />
       <BackLink href="/posts">목록으로</BackLink>
 
       {/* 2xl 이상에서는 목차를 본문 폭(max-w-content) 밖 오른쪽 여백에 띄운다 */}

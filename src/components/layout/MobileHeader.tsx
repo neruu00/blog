@@ -13,9 +13,7 @@ import { useEffect } from 'react';
 import Button from '@/components/ui/Button';
 import { useSidebarStore } from '@/stores/useSidebarStore';
 
-import AuthSection from './AuthSection';
-import BlogOwnerProfile from './BlogOwnerProfile';
-import NavLinks from './NavLinks';
+import NavPanel from './NavPanel';
 
 export default function MobileHeader() {
   const pathname = usePathname();
@@ -58,7 +56,7 @@ export default function MobileHeader() {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
+          className="animate-fade-in fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
           onClick={close}
         />
       )}
@@ -75,21 +73,7 @@ export default function MobileHeader() {
           </Button>
         </div>
 
-        <div className="px-6 pt-2 pb-6">
-          <BlogOwnerProfile />
-        </div>
-
-        <div className="mx-6 border-t border-divider" />
-
-        <nav className="flex flex-1 flex-col gap-1 px-4 pt-4">
-          <NavLinks />
-        </nav>
-
-        <div className="flex flex-col gap-1 border-t border-divider pt-2 pb-2">
-          <div className="px-2">
-            <AuthSection />
-          </div>
-        </div>
+        <NavPanel profileTopClassName="pt-2" />
       </div>
     </>
   );

@@ -86,8 +86,18 @@ export default function PostContent({ content, toc }: PostContentProps) {
           const Tag = `h${level}` as const;
           const id = node.textContent ? headingIds[headingIndex++] : undefined;
           return (
-            <Tag id={id} className="scroll-mt-24">
+            <Tag id={id} className="group scroll-mt-24">
               {children}
+              {/* 섹션 주소를 복사하거나 공유할 수 있게 hover·포커스 때만 드러나는 앵커. prose 링크 스타일은 not-prose로 끈다 */}
+              {id && (
+                <a
+                  href={`#${id}`}
+                  aria-label={`${node.textContent} 섹션 링크`}
+                  className="not-prose ml-2 font-normal text-fg-subtle opacity-0 transition-[opacity,color] group-hover:opacity-100 hover:text-accent-text focus-visible:opacity-100"
+                >
+                  #
+                </a>
+              )}
             </Tag>
           );
         },
