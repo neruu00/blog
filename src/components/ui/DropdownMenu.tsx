@@ -105,6 +105,13 @@ export default function DropdownMenu({
 
   const alignClass = align === 'right' ? 'right-0' : 'left-0';
   const directionClass = direction === 'up' ? 'bottom-full mb-2' : 'top-full mt-2';
+  const ORIGIN = {
+    'down-right': 'origin-top-right',
+    'down-left': 'origin-top-left',
+    'up-right': 'origin-bottom-right',
+    'up-left': 'origin-bottom-left',
+  } as const;
+  const originClass = ORIGIN[`${direction}-${align}`];
 
   return (
     <DropdownContext.Provider value={{ isOpen, close }}>
@@ -113,7 +120,7 @@ export default function DropdownMenu({
 
         {isOpen && (
           <div
-            className={`absolute ${alignClass} ${directionClass} z-50 min-w-[180px] overflow-hidden rounded-surface border border-divider bg-surface py-1.5 shadow-float`}
+            className={`absolute ${alignClass} ${directionClass} ${originClass} animate-pop-in z-50 min-w-[180px] overflow-hidden rounded-surface border border-divider bg-surface py-1.5 shadow-float`}
           >
             {children}
           </div>

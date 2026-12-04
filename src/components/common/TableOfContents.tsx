@@ -3,6 +3,8 @@
 import { ListTree } from 'lucide-react';
 
 import CollapsiblePanel from '@/components/common/CollapsiblePanel';
+import ActiveIndicator from '@/components/ui/ActiveIndicator';
+import { useActiveIndicator } from '@/hooks/useActiveIndicator';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import type { TocItem } from '@/lib/utils/tiptap';
 
@@ -16,11 +18,21 @@ interface TableOfContentsProps {
 export default function TableOfContents({ items, variant = 'sidebar' }: TableOfContentsProps) {
   const itemIds = items.map((item) => item.id);
   const activeId = useIntersectionObserver(itemIds, { rootMargin: '0% 0% -80% 0%' });
+  const [listRef, indicator] = useActiveIndicator<HTMLUListElement>();
 
   if (items.length === 0) return null;
 
   const list = (
-    <ul className="space-y-2 border-l-2 border-divider pl-4 text-sm text-fg-muted">
+    <ul
+      ref={listRef}
+      className="relative space-y-2 border-l-2 border-divider pl-4 text-sm text-fg-muted"
+    >
+      {/* 왼쪽 회색 선 위에 겹쳐, 읽는 위치가 바뀌면 현재 항목 옆으로 이동하는 막대 */}
+      <ActiveIndicator
+        rect={indicator}
+        axis="y"
+        className="-left-0.5 w-0.5 rounded-full bg-accent"
+      />
       {items.map((item, index) => (
         <li
           key={`${item.id}-${index}`}
@@ -28,6 +40,7 @@ export default function TableOfContents({ items, variant = 'sidebar' }: TableOfC
         >
           <a
             href={`#${item.id}`}
+            aria-current={activeId === item.id ? 'location' : undefined}
             onClick={(e) => {
               e.preventDefault();
               // 접이식 패널은 이동한 뒤 닫아 본문을 가리지 않게 한다

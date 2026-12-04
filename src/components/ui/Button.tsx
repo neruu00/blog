@@ -3,6 +3,7 @@
  * @description 전역 공용 버튼. variant/size로 스타일을 통일한다.
  *              href를 주면 next/link로, 없으면 <button>으로 렌더링한다.
  *              토글(에디터 툴바 등)은 aria-pressed를 주면 ghost가 활성 스타일을 입는다.
+ *              누르는 동안 살짝 작아져 눌림을 알린다.
  */
 
 import Link from 'next/link';
@@ -30,7 +31,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 
 function buttonClass(variant: ButtonVariant, size: ButtonSize, className?: string) {
   return cn(
-    'inline-flex items-center justify-center gap-1.5 rounded-control font-medium transition-colors',
+    'inline-flex items-center justify-center gap-1.5 rounded-control font-medium transition-[color,background-color,border-color,scale] active:not-disabled:scale-97 motion-reduce:active:scale-100',
     SIZE_CLASSES[size],
     VARIANT_CLASSES[variant],
     className,

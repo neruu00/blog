@@ -419,6 +419,37 @@ body {
   animation: slide-in var(--duration-slow) var(--ease-standard);
 }
 
+/* 드롭다운·모달 패널 진입. 조건부 렌더링으로 마운트되는 요소라 transition 대신 keyframes를 쓴다.
+   origin은 요소마다 origin-* 유틸리티로 정한다(위로 열리는 메뉴는 아래쪽 기준) */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in var(--duration-base) var(--ease-standard);
+}
+
+.animate-fade-in {
+  animation: fade-in var(--duration-base) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in,
+  .animate-pop-in,
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
 /* /portfolio 부팅 화면의 진행 막대. 칸 수(Win95Boot의 BLOCKS)와 steps()가 같아야 칸 단위로 차오른다.
    다 찬 막대가 잠깐 보이도록 85%에서 채우고 나머지 시간은 그대로 둔다 */
 @keyframes win-boot {
