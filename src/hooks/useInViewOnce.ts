@@ -1,6 +1,6 @@
 /**
  * @file useInViewOnce.ts
- * @description 요소가 화면에 처음 들어오는 순간을 한 번만 알려 주는 훅. `Reveal`과 `MermaidDiagram`이 쓴다.
+ * @description 요소가 화면에 처음 들어오는 순간을 한 번만 알려 주는 훅. `MermaidDiagram`이 뷰포트에 가까워졌을 때만 그리는 데 쓴다.
  *              한 번 true가 되면 다시 false로 돌아가지 않는다.
  */
 

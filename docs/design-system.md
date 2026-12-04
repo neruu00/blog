@@ -309,6 +309,7 @@ focus:border-ring focus:ring-1 focus:ring-ring outline-none
 - `DropdownMenu.Item`은 클릭하면 메뉴를 닫는다. 행/열 추가처럼 연속 조작이 자연스러운 경우에는 `closeOnClick={false}`
 - 패널 안 커스텀 폼은 `DropdownMenu.useClose()`로 직접 닫는다 (툴바 테이블 삽입 폼)
 - 외부 클릭(`mousedown`) 및 ESC 키를 감지해 자동으로 닫는다
+- 열릴 때 `animate-pop-in`으로 나타나고, 열리는 방향(`direction`·`align`)에 맞춰 커지는 기준점(`origin-*`)을 정한다
 - `align`: `'left' | 'right'`, `direction`: `'up' | 'down'`
 - 사용처: `PostExportButtons`, 에디터 툴바 테이블 메뉴
 

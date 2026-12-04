@@ -97,7 +97,7 @@
 - **위→아래 순서가 곧 탭 순서**이고, 주 액션(제출)이 가장 아래에 있으며 가장 크다
 - 제출 중에는 모두 disabled 처리하고, 제출 버튼에만 `Loader2` 스피너 표시
 - 아이콘 전용이므로 **`Tooltip`(마우스·키보드) + `aria-label`(스크린리더)을 각각** 준다 — 터치 기기에는 툴팁이 뜨지 않는다
-- 떠 있는 요소이므로 그림자를 쓴다 (`shadow-lg` → hover `shadow-xl` + `-translate-y-1`)
+- 떠 있는 요소이므로 그림자를 쓴다 (`shadow-float` → hover `shadow-overlay` + `-translate-y-1`)
 - 제출 버튼은 `type="submit"`이므로 **`PostEditor`의 `<form>` 안에 있어야 한다**
 - 인쇄할 때 숨김: `globals.css`의 `@media print`가 `[data-editor-actions]`를 잡는다
 

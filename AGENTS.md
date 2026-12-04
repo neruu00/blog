@@ -134,7 +134,6 @@ export async function createPost(formData: FormData) {
 | `Spinner` | `ui/` | **모든 스피너의 단일 출처** — size: sm/md. 들어올 내용의 모양을 미리 그릴 수 있으면 `Skeleton`, 자리는 잡혔고 기다림만 알리면 될 때 `Spinner` |
 | `LinkPendingSpinner` | `ui/` | `next/link` 안에 넣으면 그 링크로 이동하는 동안 스피너를 보여준다(`useLinkStatus`). `overlay`는 크기가 고정된 칸을 덮는다. `NavLinks`·`FilterChip`·`Pagination`이 쓴다 |
 | `ActiveIndicator` | `ui/` | 선택된 항목 뒤로 미끄러져 이동하는 표시. `useActiveIndicator`의 ref를 컨테이너에 걸고 `aria-current`가 붙은 항목을 따라간다. 내비·필터 칩·목차가 쓴다 |
-| `Reveal` | `ui/` | 스크롤 진입 시 페이드 업. 라이브러리 없이 `useInViewOnce` + CSS. 그 밖의 모션 패턴은 `docs/design-system.md`의 모션 절을 먼저 본다 |
 
 **승격 규칙**: 같은 구조를 **두 번째로** 작성하게 되는 순간이 공용화 시점이다. 컴포넌트로 추출해 `common/`(조합형) 또는 `ui/`(프리미티브)에 넣고, **이 표에 한 줄 추가한다.** 표에 없는 공용 컴포넌트는 다음 작업자에게 존재하지 않는 것과 같다.
 
@@ -250,7 +249,7 @@ type ActionResult<T = void> =
 
 - 모바일 화면을 기준으로 작성하고 `md:`·`lg:`를 사용해 넓은 화면에 맞춘다
 - **레이아웃 치수는 `globals.css`의 레이아웃 토큰만 사용한다.** 헤더 높이, 사이드 네비 폭, 본문 좌우 여백 같은 값을 `h-14`, `px-6`처럼 숫자로 직접 쓰지 않는다. 구간마다 달라지는 값(`gutter`, `page-top`, `float`)은 토큰 안에서 바뀌므로 `md:px-8` 같은 분기도 쓰지 않는다. 토큰 목록은 `docs/design-system.md`의 레이아웃 절에 있다
-- **요소 사이의 세로 간격에는 관계에 맞는 spacing 토큰을 쓴다.** 관계가 멀수록 큰 토큰을 쓴다: `section`(페이지 내 섹션 사이) > `block`(페이지 헤더와 본문, 글 헤더와 본문) > `group`(섹션 제목과 목록, 구분선 아래) > `stack`(제목과 그 아래 메타·뱃지) > `tight`(제목과 한 줄 설명). 배경이 있는 영역의 안쪽 여백에는 `panel`, 목록 행의 위아래 여백에는 `row`를 쓴다. 버튼 안쪽이나 아이콘과 글자 사이처럼 컴포넌트 내부 간격에만 Tailwind 숫자(`gap-2`, `px-3`)를 쓴다
+- **요소 사이의 세로 간격에는 관계에 맞는 spacing 토큰을 쓴다.** 관계가 멀수록 큰 토큰을 쓴다: `section`(페이지 내 섹션 사이) > `block`(페이지 헤더와 본문, 글 헤더와 본문) > `group`(섹션 제목과 목록, 구분선 아래) > `stack`(제목과 그 아래 메타·뱃지) > `tight`(제목과 한 줄 설명). 배경이 있는 영역의 안쪽 여백에는 `panel`, 목록 행의 위아래 여백에는 `row`(제목 한 줄짜리 촘촘한 목록은 `row-dense`)를 쓴다. 버튼 안쪽이나 아이콘과 글자 사이처럼 컴포넌트 내부 간격에만 Tailwind 숫자(`gap-2`, `px-3`)를 쓴다
 - 페이지 제목 h1에는 `page-title` 유틸리티를 쓴다
 - flex 행 안에서 줄어들어야 하는 본문 항목에는 `min-w-0`을 붙인다. 없으면 코드블록의 긴 줄이 모바일에서 페이지 전체를 가로로 밀어낸다
 
@@ -262,7 +261,16 @@ type ActionResult<T = void> =
 - **`italic`을 쓰지 않는다.** Pretendard에 이탤릭이 없어 합성 oblique가 나오고 한글에서 뭉개진다
 - 아이콘은 **`lucide-react`만** 쓴다. 다른 아이콘 라이브러리를 추가하지 않는다
 - 버튼 커서는 `globals.css`가 전역으로 정한다 (`button:not(:disabled)`·`select:not(:disabled)`·`summary` → pointer, `:disabled` → not-allowed). 컴포넌트마다 `cursor-pointer`를 다시 붙이지 않는다
-- 기본 트랜지션은 `transition-colors`를 사용한다. duration·easing을 별도로 지정하지 않으면 `--duration-base`(200ms)와 `ease-standard`가 적용된다. 길이를 조정해야 할 때는 `duration-fast`(눌림 같은 짧은 피드백)·`duration-slow`(패널 열림, 위치 이동)만 사용하고 `duration-300` 같은 숫자 값은 사용하지 않는다. 복잡한 애니메이션만 `globals.css`에 `@keyframes`로 정의한다
+
+### 모션
+
+화면은 조용하게 두고, 움직임은 **사용자 행동에 대한 피드백**(hover·눌림·포커스·선택 변경·열림)에만 사용한다.
+
+- 사용자 행동 없이 혼자 도는 장식 애니메이션이나 첫 화면 콘텐츠의 등장 애니메이션은 넣지 않는다. LCP가 늦어진다
+- 새 효과를 만들기 전에 `docs/design-system.md` 모션 절에 정의된 인터랙션 패턴(눌림, `ActiveIndicator`, `animate-pop-in`·`animate-fade-in`, `link-text` 등)을 먼저 확인한다. 모션 라이브러리를 추가하지 않고 CSS(transition, keyframes, `@starting-style`, scroll-driven animation)로 처리한다
+- 모든 모션은 `prefers-reduced-motion`을 준수한다(`motion-reduce:`). 단, 스크롤을 그대로 반영하는 읽기 진행 막대는 예외다
+- 기본 트랜지션에는 `transition-colors`를 사용한다. duration·easing을 별도로 지정하지 않으면 `--duration-base`(200ms)와 `ease-standard`가 적용된다. 길이를 조정해야 할 때는 `duration-fast`(눌림 같은 짧은 피드백)·`duration-slow`(패널 열림, 위치 이동)만 사용하고 `duration-300` 같은 숫자 값은 사용하지 않는다. 복잡한 애니메이션만 `globals.css`에 `@keyframes`로 정의한다
+- 본문 밖의 텍스트 링크에는 `link-text`를 사용한다. `hover:underline`처럼 밑줄이 갑자기 나타나게 하지 않는다
 
 ### 예외: `/portfolio`의 Windows 95 테마
 
@@ -273,7 +281,7 @@ type ActionResult<T = void> =
 - **버튼은 `Win95Button`을 쓴다.** 이 화면에서는 `ui/Button` 대신 쓰고, 다른 화면에서는 쓰지 않는다
 - **폴더·문서 아이콘은 `Win95Icons`의 SVG를 쓴다.** 나머지 아이콘은 기존대로 `lucide-react`를 쓴다
 - **글꼴은 Galmuri11 12px로 통일한다.** 사용자가 작업 표시줄에서 창 본문을 확대할 수는 있지만(100·125·150·200%), 기본 크기는 12px로 유지한다. 확대는 `font-size` 대신 본문 래퍼의 CSS `zoom`으로 처리해 글자와 도표, 이미지를 같은 비율로 키운다. 글꼴은 창 테두리부터 프로젝트 문서 본문까지 모두 적용한다. Galmuri는 `(portfolio)/layout.tsx`에서만 불러오고, mermaid 도표에도 `DiagramFigure`의 테마 지시문으로 같은 글꼴을 적용한다
-- **프로젝트 문서는 Windows 95 문서처럼 꾸민다.** 섹션 제목은 주황색 제목 표시줄로, 기본 정보와 과제는 그룹 상자(`fieldset`)로, 성과 수치는 검은 배경의 LCD 패널로 표시하고, 이미지·도표는 안으로 파인 테두리의 프레임에 넣는다. 페이드 효과(`Reveal`)는 쓰지 않는다
+- **프로젝트 문서는 Windows 95 문서처럼 꾸민다.** 섹션 제목은 주황색 제목 표시줄로, 기본 정보와 과제는 그룹 상자(`fieldset`)로, 성과 수치는 검은 배경의 LCD 패널로 표시하고, 이미지·도표는 안으로 파인 테두리의 프레임에 넣는다.
 - 포트폴리오의 실제 경로는 `/portfolio` 하나다. 창은 가상 경로(`about`, `project`, `project/<slug>`)로 열고 `useWin95Windows`의 `open`·`close`·`focus`로 제어한다. 창마다 라우트를 새로 만들지 않는다. 외부에서 특정 창을 열어야 하면 `/portfolio?open=<가상 경로>` 링크를 쓴다
 - 창의 닫기 버튼은 해당 창만 닫는다. 최소화 버튼은 창을 언마운트하지 않고 숨기므로 다시 열어도 스크롤 위치가 유지된다. 작업 표시줄에서 맨 앞에 있는 창의 버튼을 누르면 최소화되고, 다른 창의 버튼을 누르면 해당 창이 맨 앞으로 온다. 맨 왼쪽의 "블로그" 버튼은 항상 `/`로 이동한다
 - 최대화 버튼이나 제목줄 더블클릭으로 창을 최대화하거나 이전 크기로 되돌린다. 최대화한 창은 크기를 숫자로 지정하지 않고 `inset-0`으로 배치해 브라우저 크기에 맞춰지게 한다. 복원할 때 쓸 위치와 크기는 `x`·`y`·`width`·`height`에 그대로 남긴다. 최대화 상태에서는 끌기와 크기 조절을 막는다
