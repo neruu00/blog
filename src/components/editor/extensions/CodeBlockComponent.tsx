@@ -1,6 +1,6 @@
 import { NodeViewWrapper, NodeViewContent, NodeViewProps } from '@tiptap/react';
 
-import CodeBlockFrame from './CodeBlockFrame';
+import CodeBlockFrame from '@/components/content/CodeBlockFrame';
 
 const LANGUAGES = [
   { value: 'javascript', label: 'JavaScript' },

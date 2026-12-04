@@ -8,6 +8,7 @@ import { redirect } from 'next/navigation';
 import EmptyState from '@/components/common/EmptyState';
 import PageHeader from '@/components/common/PageHeader';
 import Pagination from '@/components/common/Pagination';
+import RowList from '@/components/common/RowList';
 import NewsCard from '@/components/news/NewsCard';
 import FilterChip from '@/components/ui/FilterChip';
 import FilterChipGroup from '@/components/ui/FilterChipGroup';
@@ -96,11 +97,11 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
 
       <section>
         {newsList.length > 0 ? (
-          <div className="flex flex-col divide-y divide-divider">
+          <RowList>
             {newsList.map((news) => (
               <NewsCard key={news.id} news={news} titleAs="h2" />
             ))}
-          </div>
+          </RowList>
         ) : (
           <EmptyState
             message={

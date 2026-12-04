@@ -10,13 +10,12 @@ import { Superscript } from '@tiptap/extension-superscript';
 import StarterKit from '@tiptap/starter-kit';
 import { renderToReactElement } from '@tiptap/static-renderer/pm/react';
 
+import MermaidDiagram from '@/components/content/MermaidDiagram';
+import StaticCodeBlock from '@/components/content/StaticCodeBlock';
 import { CustomTable } from '@/components/editor/extensions/CustomTable';
 import { MermaidBlockSchema } from '@/components/editor/extensions/MermaidBlockSchema';
-import MermaidDiagram from '@/components/editor/extensions/MermaidDiagram';
 import { ShiftedHeading } from '@/components/editor/extensions/ShiftedHeading';
 import type { TocItem } from '@/lib/utils/tiptap';
-
-import StaticCodeBlock from './StaticCodeBlock';
 
 import type { JSONContent } from '@tiptap/core';
 import type { Node as PMNode } from '@tiptap/pm/model';

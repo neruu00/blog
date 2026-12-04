@@ -3,7 +3,7 @@
  * @description 포트폴리오의 mermaid 도표와 캡션. 도표는 들어간 테두리 액자 안에 넣고, 그리기는 클라이언트 리프인 MermaidDiagram이 맡는다.
  */
 
-import MermaidDiagram from '@/components/editor/extensions/MermaidDiagram';
+import MermaidDiagram from '@/components/content/MermaidDiagram';
 import type { DiagramVisual } from '@/lib/constants/portfolio';
 
 /**
@@ -21,7 +21,7 @@ interface DiagramFigureProps {
 export default function DiagramFigure({ visual }: DiagramFigureProps) {
   return (
     <figure>
-      <div className="win-sunken bg-white p-3">
+      <div className="bg-white p-3 win-sunken">
         <MermaidDiagram code={`${THEME_INIT}\n${visual.code}`} />
       </div>
       <figcaption className="mt-2 text-gray-500">{visual.caption}</figcaption>

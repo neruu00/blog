@@ -116,6 +116,7 @@ export async function createPost(formData: FormData) {
 |---|---|---|
 | `EmptyState` | `common/` | 빈 목록 플레이스홀더 (점선 박스 + 안내 문구, 액션은 children) |
 | `PageHeader` | `common/` | 페이지 제목 h1 + 설명. h1 크기는 `page-title` 유틸리티. 제목 옆 보조 표기는 `titleAside`, 설명 아래 메타 정보는 children |
+| `RowList` / `RowLink` | `common/` | 구분선으로 나눈 플랫 목록과 목록의 각 행. 행 전체가 링크이며 hover 시 `surface-alt` 배경이 적용된다. 제목이 한 줄인 촘촘한 목록에는 `dense`를 쓴다. `PostCard`·`NewsCard`에서 사용한다 |
 | `SectionHeader` | `common/` | 섹션 제목 + "전체 보기 →" 링크 |
 | `BackLink` | `common/` | 상세 페이지의 "← 목록으로" |
 | `AdjacentNav` | `common/` | 상세 페이지 하단의 이전/다음 항목 링크. 모바일은 한 열, `md` 이상은 두 열 |
@@ -154,6 +155,7 @@ page.tsx (서버)
 | `components/news/` | 뉴스 도메인 |
 | `components/project/` | 포트폴리오(`/portfolio`) 도메인. Windows 95 테마 컴포넌트(`Win95*`) 포함 |
 | `components/editor/` | Tiptap 에디터 |
+| `components/content/` | 게시글·뉴스·포트폴리오 본문과 에디터에서 공통으로 쓰는 렌더링 컴포넌트 (코드블록 프레임, Mermaid 도표). 특정 도메인에 두지 않는다 |
 | `components/layout/` | SideNav, Footer 등 |
 
 ### 로딩 상태

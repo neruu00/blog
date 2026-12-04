@@ -57,9 +57,9 @@
 
 ## 파일 구성
 
-- **공용 (에디터·읽기 화면)**: `ShiftedHeading`, `CustomTable`, `MermaidBlockSchema`는 스키마만 정의한다. `CodeBlockFrame`(Mac 스타일 프레임)과 `MermaidDiagram`(코드 → SVG)은 컴포넌트를 공유한다
+- **공용 (에디터·읽기 화면)**: `ShiftedHeading`, `CustomTable`, `MermaidBlockSchema`는 스키마만 정의한다. `content/CodeBlockFrame`(Mac 스타일 프레임)과 `content/MermaidDiagram`(코드 → SVG)은 컴포넌트를 공유한다
 - **에디터 전용**: `CustomCodeBlock`, `CustomImage`, `MermaidBlock`은 React NodeView를 붙인다
-- **읽기 화면 전용**: `post/PostContent.tsx`(`@tiptap/static-renderer`로 서버에서 JSON → React), `post/StaticCodeBlock.tsx`(서버에서 highlight.js 구문 강조)
+- **읽기 화면 전용**: `post/PostContent.tsx`(`@tiptap/static-renderer`로 서버에서 JSON → React), `content/StaticCodeBlock.tsx`(서버에서 highlight.js로 구문 강조. 뉴스 본문에서도 쓴다)
 
 **스키마/노드뷰 분리 원칙**: 서버 렌더러는 스키마만 필요하다. 노드뷰가 붙은 확장(`MermaidBlock`, `CustomCodeBlock`, `CustomImage`)을 서버에서 import하면 mermaid·`@tiptap/react`가 서버 번들에 포함된다. 그래서 `MermaidBlockSchema`처럼 **정의만 담은 파일을 두고, 에디터 쪽에서 `.extend({ addNodeView })`로 노드뷰를 붙인다.** 코드블록·이미지는 StarterKit/기본 Image의 스키마와 같아 별도 파일이 필요 없었다.
 

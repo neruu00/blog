@@ -6,7 +6,7 @@
 
 import hljs from 'highlight.js/lib/common';
 
-import CodeBlockFrame from '@/components/editor/extensions/CodeBlockFrame';
+import CodeBlockFrame from '@/components/content/CodeBlockFrame';
 
 interface StaticCodeBlockProps {
   /** 에디터가 저장한 값. 'Auto'는 문자열 'null'로 저장된다 */

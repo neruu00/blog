@@ -2,10 +2,9 @@ import { NodeViewWrapper, NodeViewProps } from '@tiptap/react';
 import { Code, Eye, ExternalLink } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+import MermaidDiagram from '@/components/content/MermaidDiagram';
 import Button from '@/components/ui/Button';
 import Tooltip from '@/components/ui/Tooltip';
-
-import MermaidDiagram from './MermaidDiagram';
 
 import type { MouseEvent } from 'react';
 

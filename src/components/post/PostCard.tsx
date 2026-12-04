@@ -3,8 +3,7 @@
  * @description 제목과 날짜·조회수 한 줄로 이뤄진 게시글 목록 항목. 시리즈와 태그는 표시하지 않는다.
  */
 
-import Link from 'next/link';
-
+import RowLink from '@/components/common/RowLink';
 import { formatDateKo } from '@/lib/utils/date';
 import type { Post } from '@/types/post.type';
 
@@ -16,25 +15,18 @@ interface PostCardProps {
 
 export default function PostCard({ post, titleAs: TitleTag = 'h3' }: PostCardProps) {
   return (
-    // 여백을 article이 아니라 링크에 줘야 hover 배경이 구분선 사이를 빈틈없이 채운다.
-    // 음수 마진은 링크의 좌우 여백만큼 배경을 넓혀 글자 시작선을 목록 밖 요소와 맞춘다
-    <article className="group">
-      <Link
-        href={`/posts/${post.id}`}
-        className="-mx-3 block px-3 py-row transition-colors hover:bg-surface-alt"
-      >
-        <TitleTag className="mb-1.5 text-lg font-semibold text-fg transition-colors group-hover:text-accent-text">
-          {post.title}
-        </TitleTag>
+    <RowLink href={`/posts/${post.id}`}>
+      <TitleTag className="mb-1.5 text-lg font-semibold text-fg transition-colors group-hover:text-accent-text">
+        {post.title}
+      </TitleTag>
 
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
-          <time dateTime={post.createdAt.toISOString()}>{formatDateKo(post.createdAt)}</time>
-          <span aria-hidden="true" className="text-fg-subtle">
-            ·
-          </span>
-          <span className="tabular-nums">조회 {post.viewCount}</span>
-        </div>
-      </Link>
-    </article>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
+        <time dateTime={post.createdAt.toISOString()}>{formatDateKo(post.createdAt)}</time>
+        <span aria-hidden="true" className="text-fg-subtle">
+          ·
+        </span>
+        <span className="tabular-nums">조회 {post.viewCount}</span>
+      </div>
+    </RowLink>
   );
 }
