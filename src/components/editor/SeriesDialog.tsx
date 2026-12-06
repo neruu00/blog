@@ -12,6 +12,7 @@ import { useState, useTransition } from 'react';
 
 import { deleteSeries, renameSeries } from '@/actions/series';
 import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
 import Tooltip from '@/components/ui/Tooltip';
 import { EMPTY_SERIES_SELECTION, type SeriesSelection } from '@/stores/useEditorStore';
 import { useToastStore } from '@/stores/useToastStore';
@@ -166,20 +167,21 @@ export default function SeriesDialog({
                 onChange={() => selectChoice({ type: 'new' })}
                 className="accent-accent"
               />
-              <input
-                type="text"
+              <Input
+                variant="bare"
                 aria-label="새 시리즈 이름"
+                aria-describedby={duplicateOfNew ? 'series-duplicate-hint' : undefined}
                 placeholder="새 시리즈 만들기"
                 value={newTitle}
                 maxLength={100}
                 onFocus={() => choice.type !== 'new' && selectChoice({ type: 'new' })}
                 onChange={(e) => setNewTitle(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
-                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-fg-subtle"
+                className="flex-1"
               />
             </label>
             {duplicateOfNew && (
-              <p className="px-2 text-xs text-fg-muted">
+              <p id="series-duplicate-hint" className="px-2 text-xs text-fg-muted">
                 같은 이름의 시리즈가 있어 그 시리즈에 들어갑니다.
               </p>
             )}
@@ -284,27 +286,23 @@ function SeriesManageItem({ series, onRenamed, onDeleted }: SeriesManageItemProp
   if (mode === 'rename') {
     return (
       <li className="flex items-center gap-2 px-2 py-1">
-        <input
-          type="text"
+        <Input
+          inputSize="sm"
           aria-label={`${series.title} 새 이름`}
           value={draft}
           maxLength={100}
           autoFocus
           disabled={isPending}
           onChange={(e) => setDraft(e.target.value)}
+          onEnter={submitRename}
           onKeyDown={(e) => {
-            if (e.nativeEvent.isComposing) return;
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              submitRename();
-            } else if (e.key === 'Escape') {
-              // 전역 Modal이 ESC로 다이얼로그 전체를 닫지 않게 이벤트를 여기서 멈춘다
-              e.stopPropagation();
-              setDraft(series.title);
-              setMode('view');
-            }
+            if (e.nativeEvent.isComposing || e.key !== 'Escape') return;
+            // 전역 Modal이 ESC로 다이얼로그 전체를 닫지 않게 이벤트를 여기서 멈춘다
+            e.stopPropagation();
+            setDraft(series.title);
+            setMode('view');
           }}
-          className="min-w-0 flex-1 rounded-control bg-surface-alt px-2 py-1 text-sm text-fg outline-none focus:bg-accent-soft"
+          className="flex-1"
         />
         <Button
           size="sm"

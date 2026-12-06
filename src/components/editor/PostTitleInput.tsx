@@ -1,6 +1,7 @@
 'use client';
 
 import SeriesButton from '@/components/editor/SeriesButton';
+import Input from '@/components/ui/Input';
 import { useEditorStore } from '@/stores/useEditorStore';
 import type { SeriesOption } from '@/types/series.type';
 
@@ -22,8 +23,8 @@ export default function PostTitleInput({ mode, seriesOptions, postId }: PostTitl
         </label>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <SeriesButton options={seriesOptions} postId={postId} />
-          <input
-            type="text"
+          <Input
+            variant="bare"
             aria-label="제목"
             placeholder="제목을 입력하세요"
             value={title}
@@ -31,7 +32,7 @@ export default function PostTitleInput({ mode, seriesOptions, postId }: PostTitl
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.preventDefault();
             }}
-            className="block min-w-0 flex-1 basis-64 border-none bg-transparent page-title outline-none placeholder:text-fg-subtle"
+            className="block flex-1 basis-64 page-title"
           />
         </div>
       </div>

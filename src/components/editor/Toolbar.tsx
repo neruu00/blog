@@ -23,6 +23,9 @@ import { useState } from 'react';
 import { uploadImage } from '@/actions/image';
 import Button from '@/components/ui/Button';
 import DropdownMenu from '@/components/ui/DropdownMenu';
+import Field from '@/components/ui/Field';
+import Input from '@/components/ui/Input';
+import Separator from '@/components/ui/Separator';
 import Tooltip from '@/components/ui/Tooltip';
 import { convertToWebP } from '@/lib/image-converter';
 
@@ -139,7 +142,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Heading3 className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
+      <Separator orientation="vertical" className="mx-1 hidden h-6 md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBold().run()}
         aria-pressed={editor.isActive('bold')}
@@ -161,7 +164,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Strikethrough className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
+      <Separator orientation="vertical" className="mx-1 hidden h-6 md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleSuperscript().run()}
         aria-pressed={editor.isActive('superscript')}
@@ -176,7 +179,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Subscript className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
+      <Separator orientation="vertical" className="mx-1 hidden h-6 md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleCodeBlock().run()}
         aria-pressed={editor.isActive('codeBlock')}
@@ -211,7 +214,7 @@ export default function Toolbar({ editor }: ToolbarProps) {
       >
         <Quote className="h-5 w-5" />
       </ToolbarButton>
-      <div className="mx-1 hidden h-6 w-px bg-border md:block" />
+      <Separator orientation="vertical" className="mx-1 hidden h-6 md:block" />
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBulletList().run()}
         aria-pressed={editor.isActive('bulletList')}
@@ -278,7 +281,7 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
         >
           열 삭제
         </DropdownMenu.Item>
-        <div className="my-1 h-px bg-surface-muted" />
+        <Separator className="my-1" />
         <DropdownMenu.Item
           className="text-red-500 hover:bg-red-50 hover:text-red-600"
           onClick={() => editor.chain().focus().deleteTable().run()}
@@ -293,34 +296,28 @@ function TableMenu({ editor, isInsideTable }: { editor: Editor; isInsideTable: b
     <div className="w-52">
       <div className="px-4 py-1.5 text-xs font-semibold text-fg-muted">테이블 삽입</div>
       <div className="flex items-center gap-2 px-4 pb-2">
-        <div className="flex flex-1 flex-col gap-1">
-          <label className="text-xs text-fg-muted" htmlFor="table-rows">
-            행
-          </label>
-          <input
-            id="table-rows"
+        <Field label="행" size="sm" className="flex-1">
+          <Input
             type="number"
+            inputSize="sm"
             min={1}
             max={20}
             value={rows}
             onChange={(e) => setRows(clamp(parseInt(e.target.value, 10)))}
-            className="w-full rounded-control border border-border px-2 py-1 text-sm focus:border-accent focus:outline-none"
+            onEnter={insertTable}
           />
-        </div>
-        <div className="flex flex-1 flex-col gap-1">
-          <label className="text-xs text-fg-muted" htmlFor="table-cols">
-            열
-          </label>
-          <input
-            id="table-cols"
+        </Field>
+        <Field label="열" size="sm" className="flex-1">
+          <Input
             type="number"
+            inputSize="sm"
             min={1}
             max={20}
             value={cols}
             onChange={(e) => setCols(clamp(parseInt(e.target.value, 10)))}
-            className="w-full rounded-control border border-border px-2 py-1 text-sm focus:border-accent focus:outline-none"
+            onEnter={insertTable}
           />
-        </div>
+        </Field>
       </div>
       <div className="px-4 pb-2">
         <Button size="sm" className="h-8 w-full" onClick={insertTable}>
