@@ -5,6 +5,7 @@
 
 import ActiveIndicatorDemo from '../_examples/ActiveIndicatorDemo';
 import BadgeDemo from '../_examples/BadgeDemo';
+import ButtonShimmer from '../_examples/ButtonShimmer';
 import ButtonSizes from '../_examples/ButtonSizes';
 import ButtonToggle from '../_examples/ButtonToggle';
 import ButtonVariants from '../_examples/ButtonVariants';
@@ -52,6 +53,13 @@ export const UI_EXAMPLES: Record<string, UiExample[]> = {
       title: '토글',
       description: 'aria-pressed를 주면 ghost가 눌린 상태 스타일을 입는다.',
       Component: ButtonToggle,
+    },
+    {
+      id: 'ButtonShimmer',
+      title: 'Shimmer',
+      description:
+        '마우스를 올리고 있으면 그라데이션 세 겹이 서로 다른 방향·속도로 흐르고 광택이 지나간다. 모션 최소화 설정에서는 멈춘다.',
+      Component: ButtonShimmer,
     },
   ],
   input: [
