@@ -278,8 +278,10 @@ Tiptap의 listItem은 항상 `<li><p>…</p></li>`로 렌더링된다. typograph
 
 ### 입력 필드
 
+`ui/Input`이 단일 출처다. default variant의 형태는 아래와 같으며, 포커스되면 테두리와 1px 링이 `ring` 색으로 바뀐다. 테두리 없이 큰 글씨로 사용하는 입력란(글 제목, 검색어, 태그)은 `variant="bare"`를 사용하고 글꼴만 `className`으로 지정한다. 라벨과 도움말은 `ui/Field`로 연결한다.
+
 ```
-bg-surface border border-border rounded-control px-4 py-2
+bg-surface border border-border rounded-control px-3 h-10 text-sm   (sm: px-2 h-8)
 focus:border-ring focus:ring-1 focus:ring-ring outline-none
 ```
 
@@ -334,7 +336,7 @@ focus:border-ring focus:ring-1 focus:ring-ring outline-none
 
 | 토큰 | 값 | 사용처 |
 |---|---|---|
-| `rounded-tag` | 6px | `TagBadge`, 인라인 코드, kbd, 툴팁, 스켈레톤 기본값 |
+| `rounded-tag` | 6px | `TagBadge`, 인라인 코드, `Kbd`, 툴팁, 스켈레톤 기본값 |
 | `rounded-control` | 8px | `Button`, 입력칸, 페이지 번호, 내비·메뉴·검색 결과 항목 |
 | `rounded-surface` | 12px | 패널, 카드, 드롭다운, 토스트, 모달, 에디터·코드블록 프레임 |
 | `rounded-full` | — | 필터 칩, 아바타, FAB, 원형 아이콘 버튼 |

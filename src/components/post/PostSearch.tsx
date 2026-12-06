@@ -13,6 +13,8 @@ import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from
 
 import { searchPosts } from '@/actions/search';
 import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
+import Kbd from '@/components/ui/Kbd';
 import Spinner from '@/components/ui/Spinner';
 import TagBadge from '@/components/ui/TagBadge';
 import { cn } from '@/lib/utils';
@@ -192,11 +194,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
       <Button variant="outline" size="sm" onClick={open} aria-haspopup="dialog">
         <Search aria-hidden="true" className="size-4" />
         검색
-        {isMac !== null && (
-          <kbd className="ml-1 hidden rounded-tag bg-surface-alt px-1.5 py-0.5 font-sans text-xs text-fg-muted lg:inline">
-            {isMac ? '⌘K' : 'Ctrl K'}
-          </kbd>
-        )}
+        {isMac !== null && <Kbd className="ml-1 hidden lg:inline">{isMac ? '⌘K' : 'Ctrl K'}</Kbd>}
       </Button>
 
       <dialog
@@ -217,9 +215,9 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
 
           <div className="flex shrink-0 items-center gap-3 border-b border-divider px-4 py-3 lg:px-5 lg:py-4">
             <Search aria-hidden="true" className="size-5 shrink-0 text-fg-subtle" />
-            <input
+            <Input
               ref={inputRef}
-              type="text"
+              variant="bare"
               role="combobox"
               aria-expanded={optionCount > 0}
               aria-controls="post-search-listbox"
@@ -231,7 +229,7 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
               value={query}
               onChange={(event) => handleChange(event.target.value)}
               onKeyDown={handleKeyDown}
-              className="min-w-0 flex-1 bg-transparent text-lg text-fg outline-none placeholder:text-fg-subtle"
+              className="flex-1 text-lg text-fg"
             />
             {isPending && <Spinner size="sm" label="검색 중" className="shrink-0" />}
             <Button
@@ -303,9 +301,15 @@ export default function PostSearch({ initialQuery = '' }: PostSearchProps) {
           </div>
 
           <div className="hidden shrink-0 items-center gap-4 border-t border-divider px-5 py-2.5 text-xs text-fg-muted lg:flex">
-            <span>↑↓ 이동</span>
-            <span>Enter 열기</span>
-            <span>Esc 닫기</span>
+            <span>
+              <Kbd>↑↓</Kbd> 이동
+            </span>
+            <span>
+              <Kbd>Enter</Kbd> 열기
+            </span>
+            <span>
+              <Kbd>Esc</Kbd> 닫기
+            </span>
           </div>
         </div>
       </dialog>

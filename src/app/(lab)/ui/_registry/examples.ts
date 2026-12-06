@@ -11,9 +11,14 @@ import ButtonVariants from '../_examples/ButtonVariants';
 import ChipDemo from '../_examples/ChipDemo';
 import ColorTokens from '../_examples/ColorTokens';
 import DropdownMenuDemo from '../_examples/DropdownMenuDemo';
+import FieldDemo from '../_examples/FieldDemo';
+import InputEnter from '../_examples/InputEnter';
+import InputVariants from '../_examples/InputVariants';
+import KbdDemo from '../_examples/KbdDemo';
 import ModalDemo from '../_examples/ModalDemo';
 import MotionTokens from '../_examples/MotionTokens';
 import RadiusShadow from '../_examples/RadiusShadow';
+import SeparatorDemo from '../_examples/SeparatorDemo';
 import SkeletonDemo from '../_examples/SkeletonDemo';
 import SpacingScale from '../_examples/SpacingScale';
 import SpinnerDemo from '../_examples/SpinnerDemo';
@@ -49,6 +54,18 @@ export const UI_EXAMPLES: Record<string, UiExample[]> = {
       Component: ButtonToggle,
     },
   ],
+  input: [
+    { id: 'InputVariants', title: 'Variant · 크기', Component: InputVariants },
+    {
+      id: 'InputEnter',
+      title: 'onEnter',
+      description: '한글을 입력하고 Enter를 눌러도 항목이 한 번만 추가된다.',
+      Component: InputEnter,
+    },
+  ],
+  field: [{ id: 'FieldDemo', Component: FieldDemo }],
+  kbd: [{ id: 'KbdDemo', Component: KbdDemo }],
+  separator: [{ id: 'SeparatorDemo', Component: SeparatorDemo }],
   badge: [{ id: 'BadgeDemo', Component: BadgeDemo }],
   chip: [{ id: 'ChipDemo', Component: ChipDemo }],
   'dropdown-menu': [{ id: 'DropdownMenuDemo', Component: DropdownMenuDemo }],

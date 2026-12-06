@@ -3,6 +3,7 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
 
+import Input from '@/components/ui/Input';
 import { TAG_DICTIONARY } from '@/lib/constants/tags';
 
 interface TagInputProps {
@@ -40,18 +41,17 @@ export default function TagInputField({ tags, onChange }: TagInputProps) {
     }
   };
 
+  const handleEnter = () => {
+    if (tagInput.trim() && suggestions.length > 0) {
+      addTag(suggestions[0].name);
+    } else {
+      addTag(tagInput);
+    }
+  };
+
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing) return;
-
-    if (e.key === 'Enter') {
-      e.preventDefault();
-
-      if (tagInput.trim() && suggestions.length > 0) {
-        addTag(suggestions[0].name);
-      } else {
-        addTag(tagInput);
-      }
-    } else if (e.key === 'Backspace' && tagInput === '' && tags.length > 0) {
+    if (e.key === 'Backspace' && tagInput === '' && tags.length > 0) {
       onChange(tags.slice(0, -1));
     }
   };
@@ -70,6 +70,7 @@ export default function TagInputField({ tags, onChange }: TagInputProps) {
           {tag}
           <button
             type="button"
+            aria-label={`${tag} 태그 삭제`}
             onClick={() => removeTag(tag)}
             className="rounded-full p-0.5 hover:bg-selected hover:text-selected-text"
           >
@@ -78,15 +79,17 @@ export default function TagInputField({ tags, onChange }: TagInputProps) {
         </span>
       ))}
 
-      <input
-        type="text"
+      <Input
+        variant="bare"
+        aria-label="태그"
         placeholder={tags.length === 0 ? '태그를 입력하고 Enter를 누르세요' : ''}
         value={tagInput}
         onChange={(e) => setTagInput(e.target.value)}
+        onEnter={handleEnter}
         onKeyDown={handleTagKeyDown}
         onFocus={() => setIsTagFocused(true)}
         onBlur={() => setIsTagFocused(false)}
-        className="min-w-50 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg-subtle"
+        className="min-w-50 flex-1 text-sm text-fg"
       />
 
       {isTagFocused && suggestions.length > 0 && (

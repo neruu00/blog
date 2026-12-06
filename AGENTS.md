@@ -127,6 +127,10 @@ export async function createPost(formData: FormData) {
 | `Pagination` | `common/` | 페이지네이션. 현재 페이지는 `bg-selected text-selected-text` |
 | `ConfirmDialog` | `common/` | 확인/취소 다이얼로그 (Modal 스토어와 조합) |
 | `Button` | `ui/` | **모든 버튼의 단일 출처** — variant: primary/outline/ghost/destructive, size: sm/md/icon. `href`를 주면 `next/link`로 렌더. 토글은 `aria-pressed` |
+| `Input` | `ui/` | **모든 한 줄 입력란의 단일 출처** — variant: default(테두리, size sm/md)/bare(테두리 없이 글꼴 상속 — 글 제목·검색어·태그). Enter 처리는 `onEnter`로 받는다(한글 조합 중에는 Enter 무시) |
+| `Field` / `Label` | `ui/` | 라벨 + 입력란 + 도움말 묶음. 내부의 `Input`과 `htmlFor`·`aria-describedby`가 자동으로 연결된다. 메뉴 내부의 작은 폼은 `size="sm"` |
+| `Kbd` | `ui/` | 단축키 표시(검색 버튼의 ⌘K, 키 안내) |
+| `Separator` | `ui/` | 구분선. 가로 구분선은 `divider`, 세로 구분선(툴바 버튼 묶음 사이)은 `border` 색 |
 | `FilterChip` | `ui/` | 필터 탭 알약 (활성 = `bg-selected text-selected-text`, 비활성 = `bg-surface-alt text-fg-muted`, 테두리 없음) |
 | `FilterChipGroup` | `ui/` | `FilterChip`을 감싸는 줄. 모바일은 한 줄 가로 스크롤, `md` 이상은 줄바꿈 |
 | `TagBadge` | `ui/` | 전역 공용 뱃지 — 게시글 태그(`#` 자동), 뉴스 소스 라벨·검색 미리 보기의 시리즈 이름(`hash={false}`)이 공유. 스타일은 하나 |

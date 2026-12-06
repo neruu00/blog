@@ -93,6 +93,84 @@ export const UI_ENTRIES: UiEntry[] = [
     },
   },
   {
+    slug: 'input',
+    name: 'Input',
+    group: 'primitives',
+    description:
+      '한 줄 입력칸의 단일 출처. default는 테두리 있는 입력칸, bare는 테두리 없이 글꼴을 물려받는 입력칸이다.',
+    source: 'src/components/ui/Input.tsx',
+    props: [
+      { name: 'variant', type: "'default' | 'bare'", default: "'default'", description: '모양' },
+      {
+        name: 'inputSize',
+        type: "'sm' | 'md'",
+        default: "'md'",
+        description: 'default의 높이. bare는 className으로 정한다',
+      },
+      {
+        name: 'onEnter',
+        type: '(event) => void',
+        description: 'Enter를 누르면 호출한다. 한글 조합 중의 Enter는 무시하고 폼 제출은 막는다',
+      },
+    ],
+    rules: {
+      do: [
+        'Enter 처리는 onKeyDown 대신 onEnter로 받는다',
+        '라벨이 화면에 없으면 aria-label을 준다',
+      ],
+      dont: [
+        '원시 <input>에 테두리·포커스 스타일을 다시 만들지 않는다',
+        '포커스 테두리에 accent를 쓰지 않는다(ring 토큰)',
+      ],
+    },
+  },
+  {
+    slug: 'field',
+    name: 'Field',
+    group: 'primitives',
+    description:
+      '라벨 + 입력칸 + 도움말 묶음. 안의 Input은 라벨의 htmlFor와 도움말의 id에 자동으로 연결된다.',
+    source: 'src/components/ui/Field.tsx',
+    props: [
+      { name: 'label', type: 'ReactNode', description: '입력칸 이름' },
+      { name: 'hint', type: 'ReactNode', description: '입력칸 아래 안내 문구' },
+      {
+        name: 'size',
+        type: "'sm' | 'md'",
+        default: "'md'",
+        description: 'sm은 메뉴 안의 작은 폼처럼 라벨을 작게 쓴다',
+      },
+    ],
+  },
+  {
+    slug: 'kbd',
+    name: 'Kbd',
+    group: 'primitives',
+    description: '단축키 표시. 검색 버튼의 ⌘K와 검색 창 아래 키 안내가 쓴다.',
+    source: 'src/components/ui/Kbd.tsx',
+  },
+  {
+    slug: 'separator',
+    name: 'Separator',
+    group: 'primitives',
+    description: '구분선. 가로선은 divider, 세로선은 버튼 사이에서 보이도록 border 색을 쓴다.',
+    source: 'src/components/ui/Separator.tsx',
+    props: [
+      {
+        name: 'orientation',
+        type: "'horizontal' | 'vertical'",
+        default: "'horizontal'",
+        description: '방향',
+      },
+      {
+        name: 'decorative',
+        type: 'boolean',
+        default: 'true',
+        description: 'false면 스크린 리더에 separator로 알린다',
+      },
+    ],
+  },
+  {
     slug: 'badge',
     name: 'TagBadge',
     group: 'primitives',
