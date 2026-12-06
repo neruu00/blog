@@ -24,6 +24,7 @@
 | `selected` | `blue-100` | 선택 상태 배경 — 활성 필터 칩, 현재 페이지, 눌린 토글, 텍스트 선택색 |
 | `selected-text` | `blue-700` | 선택 상태 글자 |
 | `ring` | `blue-500` | 키보드 포커스 아웃라인, 입력칸 포커스 테두리 |
+| `shimmer-sky` / `shimmer-indigo` | `sky-400` / `indigo-600` | `Button` shimmer의 띠(primary). outline·ghost는 `-soft`(`sky-200` / `indigo-200`) |
 
 대비(흰 배경 기준)는 `accent-text`가 5.2:1, `accent-soft` 위에서는 4.8:1이다. `selected` 위에서는 `accent-text`가 4.2:1로 낮아지므로 선택 상태 글자에는 `selected-text`(5.5:1)를 사용한다.
 
@@ -374,6 +375,7 @@ focus:border-ring focus:ring-1 focus:ring-ring outline-none
 | 링크 밑줄 | `link-text`(밑줄 색상 전환) | 본문 외부 텍스트 링크 |
 | 읽기 진행률 | `.reading-progress`(scroll-driven animation) | 게시글 상세 `ReadingProgress` |
 | 헤딩 앵커 | hover·포커스 시 `#` 앵커가 `opacity`로 나타남 | `PostContent` 헤딩 |
+| 버튼 shimmer | `Button`의 `shimmer`(`.btn-shimmer`). 호버 시 세 겹의 그라데이션(배경 흐름, 역방향 띠, 움직이는 하이라이트)과 광택 효과가 서로 다른 주기로 움직인다. 띠 색상은 `shimmer-*` 토큰을 사용한다. | 아직 없음 (쇼룸 `/ui/button`에서 확인) |
 
 - 선택 표시는 브라우저에서 위치를 측정한 뒤 렌더링된다. 초기 HTML에서는 활성 항목이 자체 배경을 사용하고, 표시 위치가 잡히면 컨테이너의 `data-indicator`를 기준으로 `in-data-[indicator]:bg-transparent`를 적용해 자체 배경을 끈다. 새 표시를 추가할 때도 이 두 단계를 지켜야 JS가 실행되기 전에 활성 상태가 사라지지 않는다
 - 진입 애니메이션은 조건부 렌더링으로 마운트되는 요소이므로 keyframes로 처리한다. 닫힘 애니메이션은 없다

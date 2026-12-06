@@ -83,6 +83,12 @@ export const UI_ENTRIES: UiEntry[] = [
       },
       { name: 'href', type: 'string', description: '주면 링크로 렌더링한다' },
       { name: 'aria-pressed', type: 'boolean', description: 'ghost 토글의 눌림 상태' },
+      {
+        name: 'shimmer',
+        type: 'boolean',
+        default: 'false',
+        description: '호버하는 동안 그라데이션 세 겹과 광택이 흐른다',
+      },
     ],
     rules: {
       do: ['토글은 aria-pressed로 표현한다', '아이콘만 있는 버튼에는 aria-label을 준다'],

@@ -36,6 +36,12 @@
   --color-selected-text: var(--color-blue-700);
   --color-ring: var(--color-blue-500);
 
+  /* Button shimmer 효과 전용. 파랑 바탕 위에 엇갈려 흐르는 하늘색·남색 띠, outline·ghost에서는 옅은 쪽을 쓴다 */
+  --color-shimmer-sky: var(--color-sky-400);
+  --color-shimmer-indigo: var(--color-indigo-600);
+  --color-shimmer-sky-soft: var(--color-sky-200);
+  --color-shimmer-indigo-soft: var(--color-indigo-200);
+
   /* JavaScript 공식 로고 배경 */
   --color-javascript: #f7df1e;
 
@@ -454,6 +460,136 @@ body {
 
 .animate-fade-in {
   animation: fade-in var(--duration-base) var(--ease-standard);
+}
+
+/* Button의 shimmer. 호버하는 동안 버튼 위로 그라데이션 세 겹과 광택이 흐른다.
+   - ::before: 바탕 흐름(110°, 좌→우) + 반대로 흐르는 반투명 띠(65°, 우→좌) + 떠도는 하이라이트. 한 keyframes에서 겹마다 다른 위치로 움직인다
+   - ::after: 옅은 광택. 주기(3.3s)를 ::before(5s)와 어긋나게 둬 같은 무늬가 반복되지 않는다
+   마우스가 올라가 있을 때만 움직이므로 "사용자 행동 없이 혼자 도는 장식"에 해당하지 않는다.
+   두 가상 요소를 글자 뒤(z-index -1)에 깔기 위해 버튼이 isolation으로 쌓임 맥락을 만든다 */
+@keyframes shimmer-layers {
+  0% {
+    background-position:
+      0% 0%,
+      100% 50%,
+      0% 50%;
+  }
+  50% {
+    background-position:
+      100% 100%,
+      40% 50%,
+      60% 50%;
+  }
+  100% {
+    background-position:
+      30% 60%,
+      0% 50%,
+      100% 50%;
+  }
+}
+
+@keyframes shimmer-gloss {
+  from {
+    background-position: 120% 50%;
+  }
+  to {
+    background-position: -20% 50%;
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --shimmer-a: var(--color-accent-hover);
+  --shimmer-b: var(--color-accent);
+  --shimmer-c: var(--color-ring);
+  --shimmer-band-1: color-mix(in oklab, var(--color-shimmer-sky) 35%, transparent);
+  --shimmer-band-2: color-mix(in oklab, var(--color-shimmer-indigo) 40%, transparent);
+  --shimmer-glow: rgb(255 255 255 / 0.14);
+}
+
+.btn-shimmer[data-variant='outline'],
+.btn-shimmer[data-variant='ghost'] {
+  --shimmer-a: var(--color-surface-alt);
+  --shimmer-b: var(--color-accent-soft);
+  --shimmer-c: var(--color-selected);
+  --shimmer-band-1: color-mix(in oklab, var(--color-shimmer-sky-soft) 80%, transparent);
+  --shimmer-band-2: color-mix(in oklab, var(--color-shimmer-indigo-soft) 70%, transparent);
+  --shimmer-glow: rgb(255 255 255 / 0.9);
+}
+
+.btn-shimmer[data-variant='destructive'] {
+  --shimmer-a: var(--color-red-600);
+  --shimmer-b: var(--color-red-500);
+  --shimmer-c: var(--color-red-400);
+  --shimmer-band-1: color-mix(in oklab, var(--color-orange-400) 35%, transparent);
+  --shimmer-band-2: color-mix(in oklab, var(--color-rose-700) 40%, transparent);
+}
+
+.btn-shimmer::before,
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.btn-shimmer::before {
+  background-image:
+    radial-gradient(60% 120% at 50% 50%, var(--shimmer-glow), transparent 70%),
+    linear-gradient(
+      65deg,
+      transparent 20%,
+      var(--shimmer-band-1) 40%,
+      transparent 55%,
+      var(--shimmer-band-2) 75%,
+      transparent 90%
+    ),
+    linear-gradient(
+      110deg,
+      var(--shimmer-a),
+      var(--shimmer-b),
+      var(--shimmer-c),
+      var(--shimmer-b),
+      var(--shimmer-a)
+    );
+  background-size:
+    180% 220%,
+    260% 100%,
+    300% 100%;
+}
+
+.btn-shimmer::after {
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.35) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  mix-blend-mode: soft-light;
+}
+
+.btn-shimmer:hover:not(:disabled)::before {
+  opacity: 1;
+  animation: shimmer-layers 5s ease-in-out infinite alternate;
+}
+
+.btn-shimmer:hover:not(:disabled)::after {
+  opacity: 1;
+  animation: shimmer-gloss 3.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer:hover:not(:disabled)::before,
+  .btn-shimmer:hover:not(:disabled)::after {
+    animation: none;
+  }
 }
 
 /* 게시글 읽기 진행 막대. 애니메이션을 문서 스크롤 위치에 묶어 JS 없이 그린다(scroll-driven animation).
